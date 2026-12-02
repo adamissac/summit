@@ -24,13 +24,7 @@ const FLOOR_Y = HIP_TOP + DEPTH + 62;
 
 const INK = '213, 224, 228';
 const ORANGE = '#f0703a';
-const ORANGE_DK = '#b9532a';
-const SKIN = '#c9a089';
-const JACKET = '#123a5e'; // Georgia Tech navy
 const GOLD = '#b3a369'; // Tech Gold
-const GOLD_LT = '#cfc08a';
-const PANTS = '#121c20';
-const DARK = '#0a1113';
 const ANCHOR = { x: 150, y: -6 };
 const LIPPT = { x: -6, y: 2 };
 
@@ -504,7 +498,7 @@ export function startScene(reduced: boolean) {
     }
 
     // headlamp beam, steered by where he is looking
-    const lampPt = Pz.flip > 0.5 ? add(Pz.head, -6, -3) : add(Pz.head, 6, -3);
+    const lampPt = Pz.flip > 0.5 ? add(Pz.head, -8, 0) : add(Pz.head, 8, 0);
     const lamp = Pz.lamp;
     if (lamp > 0.01) {
       ctx.globalCompositeOperation = 'lighter';
@@ -674,73 +668,98 @@ export function startScene(reduced: boolean) {
   }
 
   function drawClimber(Pz: Pose) {
+    // a humanoid robot: brushed-metal limbs, dark joints, a glowing visor, GT cap
+    const METAL = '#9fb0b6', METAL_DK = '#6f8186', SHELL = '#c3ced2', JOINT = '#121b1e';
     const prefer = { x: lerp(1, 0.2, Pz.lean), y: lerp(0, -1, Pz.lean) };
     const k1 = knee(Pz.hip, Pz.f1, prefer), k2 = knee(Pz.hip, Pz.f2, prefer);
     const eN = elbow(Pz.sh, Pz.handN, 1), eF = elbow(Pz.sh, Pz.handF, 1);
     const tx = Pz.sh.x - Pz.hip.x, ty = Pz.sh.y - Pz.hip.y, tl = Math.hypot(tx, ty);
     const ax = tx / tl, ay = ty / tl, bx = ay, by = -ax; // b points to his back
+    const ink = (a = 0.85) => `rgba(${INK}, ${a})`;
 
-    const boot = (f: P, al = 1) => {
+    const joint = (p: P, r: number) => {
+      ctx.fillStyle = JOINT; ctx.strokeStyle = ink(0.8); ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = METAL_DK; ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2); ctx.fill();
+    };
+    // a limb segment: metal capsule with a darker spine down the middle
+    const seg = (a: P, b: P, ra: number, rb: number, col = METAL) => {
+      capsule(a, b, ra, rb, col);
+      ctx.strokeStyle = 'rgba(0,0,0,.28)'; ctx.lineWidth = 1.4;
+      const m1 = lerpP(a, b, 0.2), m2 = lerpP(a, b, 0.8);
+      ctx.beginPath(); ctx.moveTo(m1.x, m1.y); ctx.lineTo(m2.x, m2.y); ctx.stroke();
+    };
+    const foot = (f: P, al = 1) => {
       const rot = lerp(0, -Math.PI / 2, Pz.lean);
       ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(rot); ctx.globalAlpha = al;
-      ctx.fillStyle = DARK; ctx.strokeStyle = `rgba(${INK}, .85)`; ctx.lineWidth = 1.1;
-      ctx.beginPath(); ctx.roundRect(-4, -8, 15, 9, 3); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = `rgba(${INK}, .35)`; ctx.beginPath(); ctx.moveTo(-4, -1); ctx.lineTo(11, -1); ctx.stroke(); // sole
+      ctx.fillStyle = JOINT; ctx.strokeStyle = ink(0.85); ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.roundRect(-4, -8, 15, 9, [4, 4, 2, 2]); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = ORANGE; ctx.fillRect(-3, -1.6, 13, 1.6); // grip sole
       ctx.restore(); ctx.globalAlpha = 1;
+    };
+    const gripper = (h: P) => {
+      ctx.fillStyle = JOINT; ctx.strokeStyle = ink(0.85); ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.arc(h.x, h.y, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = METAL; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(h.x, h.y, 2.4, -0.6, 2.6); ctx.stroke();
     };
 
     // far leg + far arm, dimmer
-    ctx.globalAlpha = 0.78;
-    capsule(Pz.hip, k2, 6, 5, PANTS); capsule(k2, Pz.f2, 5, 4, PANTS);
+    ctx.globalAlpha = 0.72;
+    seg(Pz.hip, k2, 5.4, 4.6, METAL_DK); seg(k2, Pz.f2, 4.6, 3.8, METAL_DK);
+    joint(k2, 3.6);
+    seg(Pz.sh, eF, 4.2, 3.6, METAL_DK); seg(eF, Pz.handF, 3.6, 3, METAL_DK);
     ctx.globalAlpha = 1;
-    boot(Pz.f2, 0.78);
-    ctx.globalAlpha = 0.8;
-    capsule(Pz.sh, eF, 4.6, 4, JACKET); capsule(eF, Pz.handF, 4, 3.2, JACKET);
-    ctx.fillStyle = DARK; ctx.beginPath(); ctx.arc(Pz.handF.x, Pz.handF.y, 3.6, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 1;
+    foot(Pz.f2, 0.72);
+    gripper(Pz.handF);
 
-    // pack in Tech Gold with a navy GT on it
-    const pc = { x: Pz.hip.x + tx * 0.6 + bx * 12, y: Pz.hip.y + ty * 0.6 + by * 12 };
+    // battery pack in Tech Gold with a navy GT, two cells and a cable
+    const pc = { x: Pz.hip.x + tx * 0.58 + bx * 12, y: Pz.hip.y + ty * 0.58 + by * 12 };
     ctx.save(); ctx.translate(pc.x, pc.y); ctx.rotate(Math.atan2(ty, tx) + Math.PI / 2);
-    ctx.fillStyle = GOLD; ctx.strokeStyle = `rgba(${INK}, .8)`; ctx.lineWidth = 1.1;
-    ctx.beginPath(); ctx.roundRect(-9.5, -15, 19, 30, 6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = GOLD_LT; ctx.beginPath(); ctx.roundRect(-9.5, -15, 19, 9, 5); ctx.fill();
+    ctx.fillStyle = GOLD; ctx.strokeStyle = ink(0.8); ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.roundRect(-9.5, -15, 19, 30, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(-7, 6, 5, 6); ctx.fillRect(2, 6, 5, 6);
+    ctx.fillStyle = ORANGE; ctx.fillRect(-7, 6, 5, 6 * (0.55 + 0.45 * Math.abs(Math.sin(time * 0.0008)))); // charge level
     ctx.save(); ctx.rotate(-Math.PI / 2);
     ctx.fillStyle = '#0b2440'; ctx.font = '800 9px "Big Shoulders Display Variable", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('GT', -3, 3.5);
+    ctx.fillText('GT', 4, 3.5);
     ctx.restore();
     ctx.restore();
 
-    // torso: jacket with zip and collar
-    ctx.fillStyle = JACKET; ctx.strokeStyle = `rgba(${INK}, .85)`; ctx.lineWidth = 1.2;
+    // chassis: shell plate with panel seams and a chest light
+    ctx.fillStyle = SHELL; ctx.strokeStyle = ink(0.9); ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.moveTo(Pz.hip.x + bx * 8, Pz.hip.y + by * 8);
+    ctx.moveTo(Pz.hip.x + bx * 7.5, Pz.hip.y + by * 7.5);
     ctx.lineTo(Pz.sh.x + bx * 10, Pz.sh.y + by * 10);
-    ctx.quadraticCurveTo(Pz.sh.x + ax * 8, Pz.sh.y + ay * 8, Pz.sh.x - bx * 9, Pz.sh.y - by * 9);
-    ctx.lineTo(Pz.hip.x - bx * 8, Pz.hip.y - by * 8);
+    ctx.quadraticCurveTo(Pz.sh.x + ax * 8, Pz.sh.y + ay * 8, Pz.sh.x - bx * 9.5, Pz.sh.y - by * 9.5);
+    ctx.lineTo(Pz.hip.x - bx * 7.5, Pz.hip.y - by * 7.5);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(Pz.hip.x - bx * 4, Pz.hip.y - by * 4); ctx.lineTo(Pz.sh.x - bx * 5, Pz.sh.y - by * 5); ctx.stroke();
-    // Tech Gold chest stripe
-    const c1 = lerpP(Pz.hip, Pz.sh, 0.7);
+    ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 1;
+    for (const f of [0.38, 0.66]) {
+      const c = lerpP(Pz.hip, Pz.sh, f);
+      ctx.beginPath(); ctx.moveTo(c.x + bx * 8, c.y + by * 8); ctx.lineTo(c.x - bx * 8, c.y - by * 8); ctx.stroke();
+    }
+    const chest = lerpP(Pz.hip, Pz.sh, 0.78);
+    const cl = { x: chest.x - bx * 4.5, y: chest.y - by * 4.5 };
+    ctx.fillStyle = JOINT; ctx.beginPath(); ctx.arc(cl.x, cl.y, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `rgba(240, 112, 58, ${0.6 + 0.4 * Math.sin(time * 0.003)})`; ctx.beginPath(); ctx.arc(cl.x, cl.y, 1.8, 0, Math.PI * 2); ctx.fill();
+    // Tech Gold stripe across the chassis
+    const c1 = lerpP(Pz.hip, Pz.sh, 0.52);
     ctx.strokeStyle = GOLD; ctx.lineWidth = 2.2;
     ctx.beginPath(); ctx.moveTo(c1.x + bx * 8.5, c1.y + by * 8.5); ctx.lineTo(c1.x - bx * 8.5, c1.y - by * 8.5); ctx.stroke();
 
-    // near leg with harness leg loop and knee patch
-    capsule(Pz.hip, k1, 6.6, 5.4, PANTS);
-    capsule(k1, Pz.f1, 5.4, 4.2, PANTS);
-    ctx.strokeStyle = ORANGE; ctx.lineWidth = 2;
-    const ll = lerpP(Pz.hip, k1, 0.22);
-    const lx = -(k1.y - Pz.hip.y), lyy = k1.x - Pz.hip.x, lln = Math.hypot(lx, lyy) || 1;
-    ctx.beginPath(); ctx.moveTo(ll.x + (lx / lln) * 7, ll.y + (lyy / lln) * 7); ctx.lineTo(ll.x - (lx / lln) * 7, ll.y - (lyy / lln) * 7); ctx.stroke();
-    boot(Pz.f1);
+    // near leg
+    seg(Pz.hip, k1, 6, 5.2); seg(k1, Pz.f1, 5.2, 4.2);
+    joint(k1, 4.2);
+    foot(Pz.f1);
+    joint(Pz.hip, 5);
 
-    // harness belt, belay loop, device, gear on the side
+    // harness, device, gear
     ctx.strokeStyle = ORANGE; ctx.lineWidth = 2.6;
-    ctx.beginPath(); ctx.moveTo(Pz.hip.x + bx * 8, Pz.hip.y + by * 8 - 4); ctx.lineTo(Pz.hip.x - bx * 8, Pz.hip.y - by * 8 - 4); ctx.stroke();
-    ctx.fillStyle = `rgba(${INK}, .95)`;
+    ctx.beginPath(); ctx.moveTo(Pz.hip.x + bx * 8, Pz.hip.y + by * 8 - 5); ctx.lineTo(Pz.hip.x - bx * 8, Pz.hip.y - by * 8 - 5); ctx.stroke();
+    ctx.fillStyle = ink(0.95);
     ctx.beginPath(); ctx.ellipse(Pz.dev.x, Pz.dev.y, 3.2, 4.2, 0.4, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = `rgba(${INK}, .7)`; ctx.lineWidth = 1;
+    ctx.strokeStyle = ink(0.7); ctx.lineWidth = 1;
     const sw = reduced ? 0 : Math.sin(time * 0.004) * 2 + gait * 3;
     for (let q = 0; q < 2; q++) {
       const gx = Pz.hip.x + bx * (3 + q * 4), gy = Pz.hip.y + by * (3 + q * 4) - 2;
@@ -748,38 +767,49 @@ export function startScene(reduced: boolean) {
       ctx.beginPath(); ctx.ellipse(gx + sw * 0.6, gy + 12, 1.8, 3, 0.2, 0, Math.PI * 2); ctx.stroke();
     }
 
-    // head: face profile, helmet with vents, lamp
+    // neck + head: rounded block, glowing visor, antenna, GT cap
     const flipX = Pz.flip > 0.5 ? -1 : 1;
+    const neck = lerpP(Pz.sh, Pz.head, 0.45);
+    seg(Pz.sh, neck, 2.6, 2.6, METAL_DK);
     ctx.save();
     ctx.translate(Pz.head.x, Pz.head.y);
     ctx.rotate(Pz.headAng * flipX);
     ctx.scale(flipX, 1);
-    ctx.fillStyle = SKIN; ctx.strokeStyle = `rgba(${INK}, .85)`; ctx.lineWidth = 1.1;
-    ctx.beginPath(); ctx.ellipse(0, 1, 7, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(6.4, 0); ctx.lineTo(9, 3); ctx.lineTo(6.6, 4); ctx.fillStyle = SKIN; ctx.fill(); // nose
-    ctx.fillStyle = DARK; ctx.beginPath(); ctx.arc(4, -0.5, 0.9, 0, Math.PI * 2); ctx.fill(); // eye
-    ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.beginPath(); ctx.moveTo(-3, 6); ctx.lineTo(1, 9); ctx.stroke(); // chin strap
-    ctx.fillStyle = ORANGE; ctx.strokeStyle = `rgba(${INK}, .8)`;
-    ctx.beginPath(); ctx.ellipse(0, -3, 9.5, 7.5, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = ORANGE_DK; ctx.fillRect(-10, -3.6, 20, 2);
-    ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(-3, -9); ctx.lineTo(-2, -6); ctx.moveTo(2, -9.5); ctx.lineTo(2.5, -6.5); ctx.stroke(); // vents
-    ctx.fillStyle = DARK; ctx.beginPath(); ctx.roundRect(6.5, -6, 4.5, 4, 1); ctx.fill(); // lamp housing
+    ctx.fillStyle = SHELL; ctx.strokeStyle = ink(0.9); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(-8, -7, 16, 15, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = METAL_DK; ctx.beginPath(); ctx.arc(-6.5, 1.5, 2.6, 0, Math.PI * 2); ctx.fill(); // ear bolt
+    // visor
+    const vis = Pz.lamp;
+    ctx.fillStyle = JOINT; ctx.beginPath(); ctx.roundRect(0.5, -2.5, 8.5, 5.5, 2.5); ctx.fill();
+    ctx.fillStyle = `rgba(255, ${Math.round(150 + 80 * vis)}, ${Math.round(90 + 90 * vis)}, ${0.35 + 0.65 * Math.max(vis, 0.25)})`;
+    ctx.beginPath(); ctx.roundRect(2, -1.4, 6.4, 3.2, 1.6); ctx.fill();
+    // GT cap: navy crown, brim forward, gold GT on the front panel
+    ctx.fillStyle = '#0f2f52'; ctx.strokeStyle = ink(0.8); ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.ellipse(-0.5, -6.5, 9.5, 6.5, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0b2440';
+    ctx.beginPath(); ctx.moveTo(7, -7); ctx.quadraticCurveTo(14, -7.5, 15.5, -5.2); ctx.lineTo(7.5, -5.4); ctx.closePath(); ctx.fill(); ctx.stroke(); // brim
+    ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(-0.5, -12.8, 1.3, 0, Math.PI * 2); ctx.fill(); // button
+    ctx.font = '800 6.5px "Big Shoulders Display Variable", sans-serif'; ctx.textAlign = 'center';
+    ctx.save(); ctx.translate(2.5, -7.6); ctx.scale(flipX, 1); ctx.fillText('GT', 0, 0); ctx.restore(); // never mirrored
+    // antenna through the cap
+    ctx.strokeStyle = METAL; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.moveTo(-5, -10); ctx.lineTo(-8.5, -17); ctx.stroke();
+    ctx.fillStyle = ORANGE; ctx.beginPath(); ctx.arc(-8.5, -17.5, 1.5, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
     if (Pz.lamp > 0.01) {
-      const lp = add(Pz.head, flipX * 10, -4);
+      const lp = add(Pz.head, flipX * 8, 0);
       ctx.globalCompositeOperation = 'lighter';
-      const lg = ctx.createRadialGradient(lp.x, lp.y, 0, lp.x, lp.y, 11);
-      lg.addColorStop(0, `rgba(255, 232, 205, ${0.95 * Pz.lamp})`); lg.addColorStop(1, 'rgba(255, 232, 205, 0)');
-      ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(lp.x, lp.y, 11, 0, Math.PI * 2); ctx.fill();
+      const lg = ctx.createRadialGradient(lp.x, lp.y, 0, lp.x, lp.y, 12);
+      lg.addColorStop(0, `rgba(255, 220, 180, ${0.9 * Pz.lamp})`); lg.addColorStop(1, 'rgba(255, 220, 180, 0)');
+      ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(lp.x, lp.y, 12, 0, Math.PI * 2); ctx.fill();
       ctx.globalCompositeOperation = 'source-over';
     }
 
-    // near arm: sleeve, cuff, glove
-    capsule(Pz.sh, eN, 5, 4.4, JACKET);
-    capsule(eN, Pz.handN, 4.4, 3.4, JACKET);
-    ctx.fillStyle = DARK; ctx.strokeStyle = `rgba(${INK}, .85)`; ctx.lineWidth = 1.1;
-    ctx.beginPath(); ctx.arc(Pz.handN.x, Pz.handN.y, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // near arm, shoulder joint on top
+    seg(Pz.sh, eN, 4.6, 4); seg(eN, Pz.handN, 4, 3.3);
+    joint(eN, 3.4);
+    joint(Pz.sh, 4.6);
+    gripper(Pz.handN);
   }
 
   /* ---------------- scroll -> station ---------------- */
