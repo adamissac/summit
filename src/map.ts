@@ -1,6 +1,5 @@
 // Route topo for the canyon floor: the whole descent side-on, like a climber's
 // route diagram, with a true depth axis. Every checkpoint links to its project.
-import { CAMP_AT } from './scene';
 
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -12,13 +11,14 @@ export function startMap() {
   const MAXD = 2029;
   const W = 1000, H = 470, x0 = 96, x1 = 950, yTop = 64, yBot = 400;
   const X = (t: number) => x0 + t * (x1 - x0);
+  const at = (i: number) => (camps.length > 1 ? 0.05 + (i / (camps.length - 1)) * 0.95 : 0);
   const Y = (d: number) => yTop + (d / MAXD) * (yBot - yTop);
 
   // cliff: step down through each checkpoint with a little ledge at each one
   const pts: Array<[number, number]> = [[0, yTop], [x0 - 30, yTop]];
   camps.forEach((c, i) => {
-    const t = CAMP_AT[i] ?? 1, d = depthOf(c);
-    const prevT = i ? CAMP_AT[i - 1] : 0, prevD = i ? depthOf(camps[i - 1]) : 0;
+    const t = at(i), d = depthOf(c);
+    const prevT = i ? at(i - 1) : 0, prevD = i ? depthOf(camps[i - 1]) : 0;
     for (let q = 1; q <= 6; q++) {
       const f = q / 6;
       pts.push([X(prevT + (t - prevT) * f) + Math.sin(i * 7 + q * 2.3) * 3, Y(prevD + (d - prevD) * Math.pow(f, 1.4)) + Math.sin(q * 1.9 + i) * 2]);
@@ -35,10 +35,10 @@ export function startMap() {
   const grid = [0, 500, 1000, 1500, 2000].map((d) =>
     `<line class="rt-grid" x1="${x0 - 40}" x2="${W}" y1="${Y(d)}" y2="${Y(d)}"/><text class="rt-axis" x="${x0 - 48}" y="${Y(d) + 4}" text-anchor="end">${d ? `−${d.toLocaleString('en-US')}` : '0'} m</text>`).join('');
 
-  const rope = camps.map((c, i) => `${i ? 'L' : 'M'}${X(CAMP_AT[i] ?? 1).toFixed(1)} ${Y(depthOf(c)).toFixed(1)}`).join('');
+  const rope = camps.map((c, i) => `${i ? 'L' : 'M'}${X(at(i)).toFixed(1)} ${Y(depthOf(c)).toFixed(1)}`).join('');
 
   const pins = camps.map((c, i) => {
-    const x = X(CAMP_AT[i] ?? 1), y = Y(depthOf(c));
+    const x = X(at(i)), y = Y(depthOf(c));
     const floor = i === camps.length - 1;
     const name = floor ? 'Canyon floor' : c.dataset.camp || '';
     const depth = `−${c.dataset.elevM} m`;

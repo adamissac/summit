@@ -3,12 +3,16 @@
 //
 // Movement is click-through, not scrubbed: scrolling only chooses which
 // checkpoint is active. When it changes, he makes one slow, timed move in
-// short bounding hops and then stays put, clipping in and doing small things
+// one smooth glide and then stays put, clipping in and doing small things
 // (looking out, waving, fixing his lamp, kicking off the wall) until the next.
 
 export const FLOOR_M = 2029; // class of 2029
-// where each checkpoint sits along the descent (0..1); the floor is last
-export const CAMP_AT = [0.12, 0.27, 0.42, 0.57, 0.72, 0.86, 1];
+// where each checkpoint sits along the descent (0..1), evenly spaced; the floor is last
+export let CAMP_AT: number[] = [];
+export function spaceCheckpoints(n: number) {
+  CAMP_AT = Array.from({ length: n }, (_, i) => (i === n - 1 ? 1 : 0.07 + (i / (n - 1)) * 0.9));
+  return CAMP_AT;
+}
 
 const S0 = -150; // standing on the plateau, back to the canyon
 const LIP = 100; // end of the drop-in
@@ -64,6 +68,7 @@ export function startScene(reduced: boolean) {
   }));
   camps.forEach((c) => c.el.querySelectorAll('[data-elev]').forEach((s) => (s.textContent = `−${c.depth.toLocaleString('en-US')} m`)));
   const n = camps.length;
+  spaceCheckpoints(n);
 
   // stations: 0 = the rim, 1 = just over the lip, 2.. = checkpoints, last = floor
   const stationS = [S0, LIP + 70, ...CAMP_AT.map(sAt)];
@@ -86,7 +91,7 @@ export function startScene(reduced: boolean) {
   let move: Move | null = null;
   let action: Action | null = null;
   let nextActionAt = 1800;
-  let hop = 0; // 0..1 how far he is pushed off the wall mid-hop
+  let stride = 0, gait = 0, lastS = S0; // walking phase and how much he is walking (eased)
   let camX = 0, camY = 0, camInit = false;
   let time = 0, last = 0, raf = 0;
 
@@ -95,7 +100,7 @@ export function startScene(reduced: boolean) {
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     narrow = W < 900;
-    k = Math.max(0.1, narrow ? Math.min(H / 800, W / 430) : Math.min(H / 470, W / 800));
+    k = Math.max(0.1, narrow ? Math.min(H / 900, W / 470) : Math.min(H / 580, W / 960));
   }
 
   /* ---------------- movement ---------------- */
@@ -105,10 +110,11 @@ export function startScene(reduced: boolean) {
     if (from === 0) { kind = 'dropin'; to = 1; }
     else if (to === 0) { kind = from === 1 ? 'climbout' : 'jumar'; if (from !== 1) to = 1; }
     else kind = to > from ? 'rap' : 'jumar';
-    const gap = Math.abs(to - from);
-    const dur = kind === 'dropin' ? 3600 : kind === 'climbout' ? 3000 : gap <= 1 ? 3300 : Math.min(3000 + 700 * gap, 6500);
+    const dist = Math.abs(stationS[to] - s);
+    const dur = kind === 'dropin' ? 4200 : kind === 'climbout' ? 3600 : Math.min(2800 + dist * 0.6, 7500);
     move = { from, to, s0: s, s1: stationS[to], t0: time, dur, kind };
-    action = null;
+    // let whatever he was doing ease out over ~0.5 s rather than snapping
+    if (action) { const left = Math.min(500, action.dur * 0.2); action.t0 = time - (action.dur - left); }
   }
 
   function stepMove() {
@@ -119,20 +125,13 @@ export function startScene(reduced: boolean) {
       const uu = move.kind === 'dropin' ? u : 1 - u;
       // walk back to the lip, then lean out and step over
       s = uu < 0.42 ? lerp(S0, 0, easeIO(uu / 0.42)) : lerp(0, stationS[1], easeIO((uu - 0.42) / 0.58));
-      hop = 0;
     } else {
-      // bounding rappel: the drop happens while he's pushed off the wall
-      const dist = Math.abs(s1 - s0);
-      const hops = Math.max(2, Math.round(dist / 130));
-      const ue = easeIO(u) * hops;
-      const i = Math.min(hops - 1, Math.floor(ue)), f = ue - i;
-      s = lerp(s0, s1, (i + smooth(f)) / hops);
-      hop = Math.pow(Math.sin(Math.PI * f), 1.2) * (move.kind === 'jumar' ? 0.35 : 1);
+      // one continuous glide: slow start, steady middle, gentle stop
+      s = lerp(s0, s1, easeIO(u));
     }
     if (u >= 1) {
       station = move.to;
       s = stationS[station];
-      hop = 0;
       move = null;
       arrive();
     }
@@ -165,29 +164,30 @@ export function startScene(reduced: boolean) {
   };
 
   function computePose(): Pose {
-    const stride = (s / 38) * Math.PI;
     const breathe = reduced ? 0 : Math.sin(time * 0.0021) * 1.3;
     // standing at the rim, facing the anchor
     const hxStand = s < 0 ? 40 + -s * 0.6 : 40;
-    const walking = move && (move.kind === 'dropin' || move.kind === 'climbout') && s < 0;
-    const st = walking ? stride : 0;
+    const walking = s < 0 && gait > 0.02;
+    const st = stride;
     const stand = {
       hip: { x: hxStand, y: -62 + breathe * 0.3 },
-      f1: { x: hxStand - 9 + Math.sin(st) * 9, y: -Math.max(0, Math.cos(st)) * 5 * (walking ? 1 : 0) },
-      f2: { x: hxStand + 9 - Math.sin(st) * 9, y: -Math.max(0, -Math.cos(st)) * 5 * (walking ? 1 : 0) },
+      f1: { x: hxStand - 9 + Math.sin(st) * 9 * gait, y: -Math.max(0, Math.cos(st)) * 5 * (walking ? gait : 0) },
+      f2: { x: hxStand + 9 - Math.sin(st) * 9 * gait, y: -Math.max(0, -Math.cos(st)) * 5 * (walking ? gait : 0) },
     };
     // hanging on the wall
     const hy = HIP_TOP + Math.max(0, s - LIP);
-    let pushOut = hop * 30;
+    let pushOut = 0;
     if (action?.kind === 'kick') pushOut += Math.pow(Math.sin(Math.PI * clamp((time - action.t0) / action.dur)), 1.3) * 52;
     const hipR = { x: wallX(hy) - HIP_RAP - pushOut + breathe * 0.4, y: hy + breathe };
     // feet: planted on the wall; they leave it as he pushes out
     const off = Math.min(26, pushOut * 0.55);
-    const fy1 = hy + 6, fy2 = hy + 14;
+    // feet walk down the wall: amplitude follows how fast he is moving
+    const fy1 = hy + 10 + Math.sin(stride) * 11 * gait, fy2 = hy + 10 - Math.sin(stride) * 11 * gait;
+    const lift1 = Math.max(0, Math.cos(stride)) * 7 * gait, lift2 = Math.max(0, -Math.cos(stride)) * 7 * gait;
     const rap = {
       hip: hipR,
-      f1: { x: wallX(fy1) - off, y: fy1 - hop * 6 },
-      f2: { x: wallX(fy2) - off * 0.8, y: fy2 - hop * 3 },
+      f1: { x: wallX(fy1) - off - lift1, y: fy1 },
+      f2: { x: wallX(fy2) - off * 0.8 - lift2, y: fy2 },
     };
     const b = s <= 0 ? 0 : smooth(s / LIP);
     let hip = lerpP(stand.hip, rap.hip, b);
@@ -202,7 +202,7 @@ export function startScene(reduced: boolean) {
       f2 = lerpP(f2, { x: hipF.x + 11, y: FLOOR_Y }, land);
     }
     const lean = b * (1 - land);
-    const sh = add(hip, lerp(-2, -15, lean) - hop * 4, -45);
+    const sh = add(hip, lerp(-2, -15, lean), -45);
     let headAng = 0, flip = 0;
     let beam = 0.24;
 
@@ -215,9 +215,9 @@ export function startScene(reduced: boolean) {
     let lamp = clamp((hip.y - 30) / 80);
     if (move?.kind === 'dropin') lamp *= (time - move.t0) / move.dur > 0.72 && (time - move.t0) / move.dur < 0.78 ? 0.2 : 1; // click on
     if (move && move.kind !== 'dropin' && move.kind !== 'climbout') {
-      // during a hop the guide hand slides a little and the brake hand lets rope out
-      handN = add(handN, 0, hop * 8);
-      handF = add(handF, -hop * 8, -hop * 4);
+      // while moving, the brake hand lets rope out and the guide hand slides with it
+      handN = add(handN, 0, gait * 5);
+      handF = add(handF, -gait * 6, -gait * 3);
     }
 
     if (action) {
@@ -302,6 +302,10 @@ export function startScene(reduced: boolean) {
     time += dt;
     if (!move && targetStation !== station) startMove(targetStation);
     stepMove();
+    const ds = s - lastS; lastS = s;
+    stride += (Math.abs(ds) / 30) * Math.PI;
+    const want = clamp(Math.abs(ds) / (dt * 0.12));
+    gait += (want - gait) * Math.min(1, 0.08 * (dt / 16.7));
     if (!move && action && time - action.t0 > action.dur) action = null;
     if (!move && !action && time > nextActionAt && !reduced) pickAction();
     draw(dt);
@@ -592,7 +596,7 @@ export function startScene(reduced: boolean) {
     const txt = shown === 0 ? '0' : `−${shown.toLocaleString('en-US')}`;
     if (hudDepth.textContent !== txt) hudDepth.textContent = txt;
     const ci = station - 2;
-    const nm = move ? (move.kind === 'jumar' || move.kind === 'climbout' ? 'Climbing back up' : move.kind === 'dropin' ? 'Dropping in' : 'Rappelling')
+    const nm = move ? (move.kind === 'jumar' || move.kind === 'climbout' ? 'Climbing back up' : move.kind === 'dropin' ? 'Dropping in' : 'Rappelling down')
       : station === 0 ? 'The rim' : station === 1 ? 'Over the edge' : ci === n - 1 ? 'Canyon floor' : `Checkpoint ${String(ci + 1).padStart(2, '0')} · ${camps[ci].name}`;
     if (hudName.textContent !== nm) hudName.textContent = nm;
   }
@@ -737,7 +741,7 @@ export function startScene(reduced: boolean) {
     ctx.fillStyle = `rgba(${INK}, .95)`;
     ctx.beginPath(); ctx.ellipse(Pz.dev.x, Pz.dev.y, 3.2, 4.2, 0.4, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = `rgba(${INK}, .7)`; ctx.lineWidth = 1;
-    const sw = reduced ? 0 : Math.sin(time * 0.004) * 2 + hop * 4;
+    const sw = reduced ? 0 : Math.sin(time * 0.004) * 2 + gait * 3;
     for (let q = 0; q < 2; q++) {
       const gx = Pz.hip.x + bx * (3 + q * 4), gy = Pz.hip.y + by * (3 + q * 4) - 2;
       ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + sw * 0.5, gy + 9); ctx.stroke();

@@ -7,7 +7,7 @@
   <meta name="description" content="Adam Issac: CS + Math at Georgia Tech. ML systems, security agents and education products, laid out as a climb." />
   <meta name="theme-color" content="#0b1114" />
   <meta property="og:title" content="Adam Issac — the route so far" />
-  <meta property="og:description" content="CS + Math at Georgia Tech. A rappel into the canyon, one checkpoint per project." />
+  <meta property="og:description" content="CS + Math at Georgia Tech. A rappel into the canyon, one checkpoint per project and role." />
   <meta property="og:image" content="https://adam-issac.vercel.app/og.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -33,7 +33,7 @@
       <span>Adam Issac</span>
     </a>
     <nav aria-label="Primary">
-      <a href="#camp-1">Route</a>
+      <a href="#xp-stanford">Route</a>
       <a href="#summit">Overview</a>
       <a href="https://github.com/adamissac" target="_blank" rel="noopener">GitHub</a>
       <a href="mailto:aissac8@gatech.edu">Email</a>
@@ -49,7 +49,7 @@
     <section class="base" id="base">
      <div class="base__copy">
       <div class="base__who">
-        <img class="base__photo" src="/media/adam.webp" alt="Adam Issac" width="64" height="64" />
+        <img class="base__photo" src="/media/adam.webp" alt="Adam Issac" width="132" height="132" />
         <p class="base__meta mono">The rim · 0 m · Georgia Tech, Atlanta</p>
       </div>
       <h1 class="base__name" aria-label="Adam Issac">
@@ -58,34 +58,44 @@
       </h1>
       <p class="base__lede">CS + Math at Georgia Tech. I build machine learning systems and ship them as products people actually use.</p>
       <div class="base__cta">
-        <a class="btn btn--solid" href="#camp-1">Drop in</a>
+        <a class="btn btn--solid" href="#xp-stanford">Drop in</a>
         <a class="btn" href="#summit">Skip to the floor</a>
       </div>
       <p class="base__hint mono" aria-hidden="true"><span>↓</span> scroll to rappel in</p>
      </div>
     </section>
 
-    <article class="role" id="xp-stanford">
-      <div class="role__head">
-        <img class="role__logo" src="/media/brand/stanford-biodesign.png" alt="Stanford Mussallem Center for Biodesign" height="44" />
-        <p class="role__meta mono"><span>Research</span><span>Aug 2023 – May 2025</span></p>
+    <article class="camp" id="xp-stanford" data-elev-m="200" data-camp="Stanford Biodesign">
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Checkpoint 01</span><span data-elev></span><span>2023 – 25 · research</span></p>
+        <h2 class="camp__title">Who gets to learn computer science?</h2>
+        <p class="camp__role">Researcher · Stanford Biodesign</p>
+        <p class="camp__lede">A machine learning pipeline over education records from underserved communities, modeling where access to CS breaks down and turning the strongest predictors into recommendations.</p>
+        <dl class="stats">
+          <div><dt>education records modeled</dt><dd>5,000+</dd></div>
+          <div><dt>communities</dt><dd>10</dd></div>
+          <div><dt>recommendations, presented to 300+</dt><dd>12</dd></div>
+        </dl>
+        <p class="tags mono">scikit-learn · regularized logistic regression · stratified CV · ROC-AUC · interpretability</p>
       </div>
-      <h2 class="role__title">Who gets to learn computer science?</h2>
-      <p class="role__role">Researcher · Stanford Biodesign</p>
-      <p class="role__lede">A machine learning pipeline over education records from underserved communities, modeling where access to CS breaks down and turning the strongest predictors into recommendations.</p>
-      <dl class="stats">
-        <div><dt>education records modeled</dt><dd>5,000+</dd></div>
-        <div><dt>communities</dt><dd>10</dd></div>
-        <div><dt>recommendations, presented to 300+</dt><dd>12</dd></div>
-      </dl>
-      <p class="tags mono">scikit-learn · regularized logistic regression · stratified CV · ROC-AUC · interpretability</p>
+      <figure class="camp__view">
+        <div class="org">
+          <img class="org__logo" src="/media/brand/stanford-biodesign.png" alt="Stanford Mussallem Center for Biodesign" />
+          <ul class="org__facts mono">
+            <li><b>Role</b>Researcher, remote</li>
+            <li><b>Data</b>5,000+ records · 10 communities</li>
+            <li><b>Method</b>Regularized logistic regression, stratified CV</li>
+            <li><b>Outcome</b>12 recommendations · national conference, 300+</li>
+          </ul>
+        </div>
+      </figure>
     </article>
 
     <!-- ===== CAMP 1: Heart ===== -->
-    <article class="camp" id="camp-1" data-elev-m="340" data-camp="Beyond Accuracy" data-side="l">
+    <article class="camp" id="camp-1" data-elev-m="400" data-camp="Beyond Accuracy" data-side="l">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Checkpoint 01</span><span data-elev></span><span>2025</span></p>
+        <p class="camp__meta mono"><span>Checkpoint 02</span><span data-elev></span><span>2025</span></p>
         <h2 class="camp__title">Beyond Accuracy</h2>
         <p class="camp__lede">A heart disease model scored 89% accuracy and still missed 91% of the sick patients. Finding out why, and fixing it, was the project.</p>
         <dl class="stats">
@@ -108,10 +118,10 @@
     </article>
 
     <!-- ===== CAMP 2: PyPath ===== -->
-    <article class="camp" id="camp-2" data-elev-m="690" data-camp="PyPath" data-side="r">
+    <article class="camp" id="camp-2" data-elev-m="610" data-camp="PyPath" data-side="r">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/pypath.webp" alt="PyPath logo" width="28" height="28" /><span>Checkpoint 02</span><span data-elev></span><span>2025 – now</span></p>
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/pypath.webp" alt="PyPath logo" width="28" height="28" /><span>Checkpoint 03</span><span data-elev></span><span>2025 – now</span></p>
         <h2 class="camp__title">PyPath</h2>
         <p class="camp__lede">Two courses, one winding trail through Python. Free, in the browser, with tools for the teachers running the class.</p>
         <dl class="stats">
@@ -133,28 +143,38 @@
       </figure>
     </article>
 
-    <article class="role" id="xp-apex">
-      <div class="role__head">
-        <img class="role__logo" src="/media/brand/apex146.webp" alt="Apex146, Action Sports Analytics" height="44" />
-        <p class="role__meta mono"><span>Internship</span><span>Jun 2025 – now</span></p>
+    <article class="camp" id="xp-apex" data-elev-m="810" data-camp="Apex146">
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Checkpoint 04</span><span data-elev></span><span>2025 – now · internship</span></p>
+        <h2 class="camp__title">Scouting MotoGP riders with data</h2>
+        <p class="camp__role">Software engineering intern · Apex146</p>
+        <p class="camp__lede">XGBoost models that score riders on 45+ engineered features to find undervalued talent, and an ETL that turns a season of race PDFs into reports for prediction-market modeling.</p>
+        <dl class="stats">
+          <div><dt>undervalued prospects flagged</dt><dd>12</dd></div>
+          <div><dt>records, 60+ race weekends</dt><dd>400K+</dd></div>
+          <div><dt>analyst time per season</dt><dd>20 min <small>was ~40 h</small></dd></div>
+        </dl>
+        <p class="tags mono">Python · XGBoost · pandas · openpyxl · PDF parsing · schema validation</p>
+        <p class="links"><a href="https://www.apex146.com" target="_blank" rel="noopener">apex146.com ↗</a></p>
       </div>
-      <h2 class="role__title">Scouting MotoGP riders with data</h2>
-      <p class="role__role">Software engineering intern · Apex146</p>
-      <p class="role__lede">XGBoost models that score riders on 45+ engineered features to find undervalued talent, and an ETL that turns a season of race PDFs into reports for prediction-market modeling.</p>
-      <dl class="stats">
-        <div><dt>undervalued prospects flagged</dt><dd>12</dd></div>
-        <div><dt>records, 60+ race weekends</dt><dd>400K+</dd></div>
-        <div><dt>analyst time per season</dt><dd>20 min <small>was ~40 h</small></dd></div>
-      </dl>
-      <p class="tags mono">Python · XGBoost · pandas · openpyxl · PDF parsing · schema validation</p>
-      <p class="links"><a href="https://www.apex146.com" target="_blank" rel="noopener">apex146.com ↗</a></p>
+      <figure class="camp__view">
+        <div class="org">
+          <img class="org__logo" src="/media/brand/apex146.webp" alt="Apex146, Action Sports Analytics" />
+          <ul class="org__facts mono">
+            <li><b>Role</b>Software engineering intern, remote</li>
+            <li><b>Model</b>XGBoost · 45+ features · 20+ performance indices</li>
+            <li><b>Pipeline</b>400K+ records · 60+ race weekends</li>
+            <li><b>Impact</b>~40 analyst hours → 20 minutes a season</li>
+          </ul>
+        </div>
+      </figure>
     </article>
 
     <!-- ===== CAMP 3: NVIDIA ===== -->
-    <article class="camp" id="camp-3" data-elev-m="1,020" data-camp="NVDA backtest" data-side="l">
+    <article class="camp" id="camp-3" data-elev-m="1,010" data-camp="NVDA backtest" data-side="l">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Checkpoint 03</span><span data-elev></span><span>2026</span></p>
+        <p class="camp__meta mono"><span>Checkpoint 05</span><span data-elev></span><span>2026</span></p>
         <h2 class="camp__title">Can a model beat holding NVDA?</h2>
         <p class="camp__lede">Ridge to Transformer, 80 strategies, every leak I could find closed. Honest answer: no. Proving that properly was the project.</p>
         <dl class="stats">
@@ -174,10 +194,10 @@
     </article>
 
     <!-- ===== CAMP 4: Ascent Math ===== -->
-    <article class="camp" id="camp-4" data-elev-m="1,380" data-camp="Ascent Math" data-side="r">
+    <article class="camp" id="camp-4" data-elev-m="1,220" data-camp="Ascent Math" data-side="r">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/ascent.webp" alt="Ascent Math logo" width="28" height="28" /><span>Checkpoint 04</span><span data-elev></span><span>2026 – now</span></p>
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/ascent.webp" alt="Ascent Math logo" width="28" height="28" /><span>Checkpoint 06</span><span data-elev></span><span>2026 – now</span></p>
         <h2 class="camp__title">Ascent Math</h2>
         <p class="camp__lede">A tutoring company I co-founded with Alan Mozhoor. Pre-algebra to multivariable calc, plus Python and ML. I built the site; we teach every session.</p>
         <dl class="stats">
@@ -199,10 +219,10 @@
     </article>
 
     <!-- ===== CAMP 5: Constellation ===== -->
-    <article class="camp" id="camp-5" data-elev-m="1,700" data-camp="Constellation" data-side="l">
+    <article class="camp" id="camp-5" data-elev-m="1,420" data-camp="Constellation" data-side="l">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/constellation.webp" alt="Constellation logo" width="28" height="28" /><span>Checkpoint 05</span><span data-elev></span><span>HackGT 13</span></p>
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/constellation.webp" alt="Constellation logo" width="28" height="28" /><span>Checkpoint 07</span><span data-elev></span><span>HackGT 13</span></p>
         <h2 class="camp__title">Constellation</h2>
         <p class="camp__lede">Meet your people, not just more people. Matches that explain themselves, verified in person with a QR handshake, drawn as a living graph.</p>
         <dl class="stats">
@@ -225,10 +245,10 @@
     </article>
 
     <!-- ===== CAMP 6: Ari ===== -->
-    <article class="camp camp--high" id="camp-6" data-elev-m="1,930" data-camp="Ari" data-side="r">
+    <article class="camp camp--high" id="camp-6" data-elev-m="1,620" data-camp="Ari" data-side="r">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/ari.webp" alt="Ari logo" width="28" height="28" /><span>Checkpoint 06</span><span data-elev></span><span>HackATL → now</span></p>
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/ari.webp" alt="Ari logo" width="28" height="28" /><span>Checkpoint 08</span><span data-elev></span><span>HackATL → now</span></p>
         <h2 class="camp__title">Ari</h2>
         <p class="camp__lede">Code review with proof. Seven agents learn what your code is meant to do, test changes in approved sandboxes, propose the smallest fix, and a separate agent re-tests it before anything counts.</p>
         <dl class="stats">
@@ -241,23 +261,42 @@
       </div>
       <figure class="camp__view">
         <div class="viewer" data-viewer>
-          <div class="viewer__bar"><span class="viewer__url mono">ari · code review with proof</span><div class="viewer__tabs" role="tablist" aria-label="Ari previews"></div></div>
+          <div class="viewer__bar"><span class="viewer__url mono">ari-ai-lake.vercel.app</span><div class="viewer__tabs" role="tablist" aria-label="Ari previews"></div></div>
           <div class="viewer__stage">
-            <div class="pane" data-kind="image" data-label="Home" data-src="/media/ari-home.webp" data-alt="Ari landing page: Code review. With proof."></div>
-            <div class="pane" data-kind="image" data-label="Repair" data-fit="contain" data-src="/media/ari-repair.webp" data-alt="From finding to repair: a missing ownership check, the proposed change, and an independent re-test"></div>
-            <div class="pane" data-kind="image" data-label="Agents" data-fit="contain" data-src="/media/ari-roles.webp" data-alt="Seven roles, shared context: Scout, Probe, Trace, Diagnose, Patch, Verify, Fortify"></div>
+            <div class="pane" data-kind="image" data-label="Home" data-src="/media/ari-home.webp" data-alt="Ari home page"></div>
+            <div class="pane" data-kind="image" data-label="How it works" data-fit="contain" data-src="/media/ari-fix.webp" data-alt="From finding to verified fix: understand intent, review and attack, repair and verify"></div>
+            <div class="pane" data-kind="image" data-label="Steps" data-fit="contain" data-src="/media/ari-steps.webp" data-alt="Four harmless steps, one verified fix"></div>
+            <div class="pane" data-kind="image" data-label="Record" data-fit="contain" data-src="/media/ari-record.webp" data-alt="The record is checkable: 1205 commits reviewed, 8 of 8 defects located, zero unverified fixes"></div>
             <div class="pane" data-kind="scroll" data-label="Full page" data-src="/media/ari-full.webp" data-alt="The full Ari landing page"></div>
           </div>
         </div>
       </figure>
     </article>
 
-    <article class="role role--side" id="xp-reelbot">
-      <div class="role__head"><p class="role__meta mono"><span>Side project</span><span>Nov 2026</span></p></div>
-      <h2 class="role__title">ReelBot</h2>
-      <p class="role__lede">Send a Reel or TikTok to a Telegram bot. Claude finds the tool it pitches, reviews it in quarantine, and installs it on my Mac only after I approve.</p>
-      <p class="tags mono">Python · Claude Code · Telegram Bot API · sandboxed installs</p>
-      <p class="links"><a href="https://github.com/adamissac/reelbot" target="_blank" rel="noopener">Code ↗</a></p>
+    <article class="camp" id="xp-reelbot" data-elev-m="1,830" data-camp="ReelBot">
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Checkpoint 09</span><span data-elev></span><span>Nov 2026 · side project</span></p>
+        <h2 class="camp__title">ReelBot</h2>
+        <p class="camp__role">Telegram bot · Claude Code</p>
+        <p class="camp__lede">Send a Reel or TikTok to a Telegram bot. Claude works out which tool it pitches, reviews it in quarantine, and installs it on my Mac only after I approve.</p>
+        <dl class="stats">
+          <div><dt>input</dt><dd class="dd-sm">Reel, TikTok, Short, repo or PDF</dd></div>
+          <div><dt>untrusted content</dt><dd class="dd-sm">read-only, sandboxed builds</dd></div>
+          <div><dt>installs</dt><dd class="dd-sm">only on approval</dd></div>
+        </dl>
+        <p class="tags mono">Python · Claude Code · Telegram Bot API · launchd</p>
+        <p class="links"><a href="https://github.com/adamissac/reelbot" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="chat" aria-label="Illustration of a ReelBot conversation">
+          <p class="chat__label mono">illustration</p>
+          <div class="chat__msg chat__msg--me"><span class="chat__reel">▶ instagram.com/reel/…</span></div>
+          <div class="chat__msg">Found it: an MCP server for Postgres. Reviewed the repo in quarantine: no network calls at install, MIT license, 2 tools.</div>
+          <div class="chat__msg">Install into Claude Code?<span class="chat__btns"><i>Approve</i><i>Skip</i></span></div>
+          <div class="chat__msg chat__msg--me">Approve</div>
+          <div class="chat__msg chat__msg--ok">Installed and tested. ✓</div>
+        </div>
+      </figure>
     </article>
 
     <div class="top-mark" id="top" data-camp="Canyon floor" data-elev-m="2,029">
@@ -279,7 +318,7 @@
         <div role="listitem"><b>4.00</b><span>GPA, CS + Math</span></div>
         <div role="listitem"><b>600+</b><span>students reached</span></div>
         <div role="listitem"><b>2</b><span>companies co-founded</span></div>
-        <div role="listitem"><b>6</b><span>checkpoints, shipped</span></div>
+        <div role="listitem"><b>9</b><span>checkpoints</span></div>
       </div>
 
       <div class="mapwrap">
@@ -309,12 +348,23 @@
           <p><span class="dim">Build</span> FastAPI, React, Next.js, Postgres, Supabase, Firebase, Docker</p>
         </section>
         <section>
+          <h3>Certifications</h3>
+          <ul class="xp certs">
+            <li><b>Microsoft</b> Azure AI Fundamentals <span class="dim">AI-900</span></li>
+            <li><b>Microsoft</b> Azure Fundamentals <span class="dim">AZ-900</span></li>
+            <li><b>Pearson</b> IT Specialist: Artificial Intelligence</li>
+            <li><b>Pearson</b> IT Specialist: Data Analytics</li>
+            <li><b>Pearson</b> IT Specialist: Python</li>
+            <li><b>Pearson</b> IT Specialist: Java</li>
+            <li><b>Pearson</b> IT Specialist: Software Development</li>
+          </ul>
+        </section>
+        <section>
           <h3>Recognition</h3>
           <ul class="xp">
             <li>Georgia Tech scholarship semifinalist</li>
             <li>AP Scholar with Distinction</li>
             <li>FBLA Social Media Strategy · 1st, district</li>
-            <li>Microsoft Azure AI Fundamentals · 5× Pearson IT Specialist</li>
             <li>3rd-degree black belt</li>
           </ul>
         </section>

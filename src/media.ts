@@ -5,6 +5,26 @@ import nvda from './data/nvda.json';
 const inView = (el: Element, cb: (v: boolean) => void, threshold = 0.35) =>
   new IntersectionObserver((es) => es.forEach((e) => cb(e.isIntersecting)), { threshold }).observe(el);
 
+/** Slowly pan a tall image inside a fixed frame, pause at each end, reverse. px per ms. */
+function autopan(frame: HTMLElement, img: HTMLImageElement, speed: number, delay = 0) {
+  let raf = 0, y = 0, dir = 1, last = 0, holdUntil = 0;
+  const tick = (now: number) => {
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(50, now - (last || now)); last = now;
+    if (now < holdUntil) return;
+    const max = img.offsetHeight - frame.clientHeight;
+    if (max <= 0) return;
+    y += dir * speed * dt;
+    if (y >= max) { y = max; dir = -1; holdUntil = now + 1600; }
+    else if (y <= 0) { y = 0; dir = 1; holdUntil = now + 1600; }
+    img.style.transform = `translate3d(0, ${(-y).toFixed(2)}px, 0)`;
+  };
+  return {
+    start() { cancelAnimationFrame(raf); last = 0; holdUntil = performance.now() + 900 + delay; raf = requestAnimationFrame(tick); },
+    stop() { cancelAnimationFrame(raf); },
+  };
+}
+
 export function startViewers(reduced: boolean) {
   document.querySelectorAll<HTMLElement>('[data-viewer]').forEach((viewer, vi) => {
     const tabs = viewer.querySelector('.viewer__tabs')!;
@@ -56,43 +76,29 @@ export function startViewers(reduced: boolean) {
         starts[i] = () => { if (!reduced) v.play().catch(() => {}); };
         stops[i] = () => v.pause();
       } else if (kind === 'scroll') {
+        // a live-site preview that pans itself; it never takes the page's scroll
         pane.classList.add('pane--scroll');
-        pane.tabIndex = 0;
-        pane.setAttribute('aria-label', `${alt}. Scrollable.`);
         const img = new Image();
         img.loading = 'lazy'; img.decoding = 'async'; img.src = src; img.alt = alt;
         pane.appendChild(img);
-        // slow auto-pan like someone browsing; hands off once you touch it
-        let raf = 0, user = false, dir = 1, pausedUntil = 0;
-        const tick = (now: number) => {
-          raf = requestAnimationFrame(tick);
-          if (user || now < pausedUntil) return;
-          const max = pane.scrollHeight - pane.clientHeight;
-          if (max <= 0) return;
-          pane.scrollTop += 0.6 * dir;
-          if (pane.scrollTop >= max - 1) { dir = -1; pausedUntil = now + 1400; }
-          else if (pane.scrollTop <= 0) { dir = 1; pausedUntil = now + 1400; }
-        };
-        const stopUser = () => { user = true; };
-        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => pane.addEventListener(ev, stopUser, { passive: true }));
-        pane.addEventListener('pointerenter', () => (user = true));
-        pane.addEventListener('pointerleave', () => (user = false));
-        starts[i] = () => { if (!reduced) { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } };
-        stops[i] = () => cancelAnimationFrame(raf);
+        const pan = autopan(pane, img, 0.03);
+        starts[i] = () => { if (!reduced) pan.start(); };
+        stops[i] = pan.stop;
       } else if (kind === 'phones') {
         pane.classList.add('pane--phones');
         const srcs = src.split('|'), alts = alt.split('|');
+        const pans: Array<ReturnType<typeof autopan>> = [];
         srcs.forEach((s, k) => {
           const ph = document.createElement('div');
           ph.className = 'phone';
-          ph.tabIndex = 0;
-          ph.setAttribute('aria-label', `${alts[k] || ''}. Scrollable.`);
           const img = new Image();
           img.loading = 'lazy'; img.decoding = 'async'; img.src = s; img.alt = alts[k] || '';
           ph.appendChild(img);
           pane.appendChild(ph);
+          pans.push(autopan(ph, img, 0.028, k * 900));
         });
-        starts[i] = () => {}; stops[i] = () => {};
+        starts[i] = () => { if (!reduced) pans.forEach((p) => p.start()); };
+        stops[i] = () => pans.forEach((p) => p.stop());
       } else {
         const img = new Image();
         img.loading = 'lazy'; img.decoding = 'async'; img.src = src; img.alt = alt;
