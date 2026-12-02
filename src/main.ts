@@ -21,7 +21,7 @@ startMap();
 const io = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
 }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.camp, .waypoint, .summit, .register section, .panorama').forEach((el) => io.observe(el));
+document.querySelectorAll('.camp, .role, .summit, .register section, .panorama').forEach((el) => io.observe(el));
 // camp pennants and the summit flag go up once you've reached them
 const flags = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add('is-reached'); flags.unobserve(e.target); }

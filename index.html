@@ -17,7 +17,7 @@
   <a class="skip" href="#summit">Skip to the summit overview</a>
 
   <canvas id="scene" aria-hidden="true"></canvas>
-  <p class="hud mono" aria-hidden="true"><span id="sceneCamp">The rim</span><b><span id="alti">0</span> m</b></p>
+  <div class="hud mono"><span id="sceneCamp" aria-hidden="true">The rim</span><b aria-hidden="true"><span id="alti">0</span> m</b><span class="hud__nav"><button type="button" id="cpPrev" aria-label="Previous checkpoint">↑</button><button type="button" id="cpNext" aria-label="Next checkpoint">↓</button></span></div>
 
   <!-- map collar: survey-sheet ticks around the viewport -->
   <div class="collar" aria-hidden="true">
@@ -48,7 +48,10 @@
     <!-- ===== BASE CAMP ===== -->
     <section class="base" id="base">
      <div class="base__copy">
-      <p class="base__meta mono">The rim · 0 m · Georgia Tech, Atlanta</p>
+      <div class="base__who">
+        <img class="base__photo" src="/media/adam.webp" alt="Adam Issac" width="64" height="64" />
+        <p class="base__meta mono">The rim · 0 m · Georgia Tech, Atlanta</p>
+      </div>
       <h1 class="base__name" aria-label="Adam Issac">
         <span class="line"><span>Adam</span></span>
         <span class="line"><span>Issac</span></span>
@@ -62,13 +65,21 @@
      </div>
     </section>
 
-    <!-- waypoint -->
-    <aside class="waypoint" data-waypoint>
-      <span class="waypoint__dot" aria-hidden="true"></span>
-      <p class="mono waypoint__when">Aug 2023 – May 2025</p>
-      <h2 class="waypoint__title">Stanford Biodesign · Researcher</h2>
-      <p>Modeled who gets access to computer science: 5,000+ education records, 10 communities, findings presented to 300+ at a national conference.</p>
-    </aside>
+    <article class="role" id="xp-stanford">
+      <div class="role__head">
+        <img class="role__logo" src="/media/brand/stanford-biodesign.png" alt="Stanford Mussallem Center for Biodesign" height="44" />
+        <p class="role__meta mono"><span>Research</span><span>Aug 2023 – May 2025</span></p>
+      </div>
+      <h2 class="role__title">Who gets to learn computer science?</h2>
+      <p class="role__role">Researcher · Stanford Biodesign</p>
+      <p class="role__lede">A machine learning pipeline over education records from underserved communities, modeling where access to CS breaks down and turning the strongest predictors into recommendations.</p>
+      <dl class="stats">
+        <div><dt>education records modeled</dt><dd>5,000+</dd></div>
+        <div><dt>communities</dt><dd>10</dd></div>
+        <div><dt>recommendations, presented to 300+</dt><dd>12</dd></div>
+      </dl>
+      <p class="tags mono">scikit-learn · regularized logistic regression · stratified CV · ROC-AUC · interpretability</p>
+    </article>
 
     <!-- ===== CAMP 1: Heart ===== -->
     <article class="camp" id="camp-1" data-elev-m="340" data-camp="Beyond Accuracy" data-side="l">
@@ -100,7 +111,7 @@
     <article class="camp" id="camp-2" data-elev-m="690" data-camp="PyPath" data-side="r">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Checkpoint 02</span><span data-elev></span><span>2025 – now</span></p>
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/pypath.webp" alt="PyPath logo" width="28" height="28" /><span>Checkpoint 02</span><span data-elev></span><span>2025 – now</span></p>
         <h2 class="camp__title">PyPath</h2>
         <p class="camp__lede">Two courses, one winding trail through Python. Free, in the browser, with tools for the teachers running the class.</p>
         <dl class="stats">
@@ -122,12 +133,22 @@
       </figure>
     </article>
 
-    <aside class="waypoint" data-waypoint>
-      <span class="waypoint__dot" aria-hidden="true"></span>
-      <p class="mono waypoint__when">Jun 2025 – now</p>
-      <h2 class="waypoint__title">Apex146 · Software engineering intern</h2>
-      <p>XGBoost models over 45+ engineered features to find undervalued MotoGP riders, and an ETL over 400K+ records that turned ~40 analyst hours into 20 minutes a season.</p>
-    </aside>
+    <article class="role" id="xp-apex">
+      <div class="role__head">
+        <img class="role__logo" src="/media/brand/apex146.webp" alt="Apex146, Action Sports Analytics" height="44" />
+        <p class="role__meta mono"><span>Internship</span><span>Jun 2025 – now</span></p>
+      </div>
+      <h2 class="role__title">Scouting MotoGP riders with data</h2>
+      <p class="role__role">Software engineering intern · Apex146</p>
+      <p class="role__lede">XGBoost models that score riders on 45+ engineered features to find undervalued talent, and an ETL that turns a season of race PDFs into reports for prediction-market modeling.</p>
+      <dl class="stats">
+        <div><dt>undervalued prospects flagged</dt><dd>12</dd></div>
+        <div><dt>records, 60+ race weekends</dt><dd>400K+</dd></div>
+        <div><dt>analyst time per season</dt><dd>20 min <small>was ~40 h</small></dd></div>
+      </dl>
+      <p class="tags mono">Python · XGBoost · pandas · openpyxl · PDF parsing · schema validation</p>
+      <p class="links"><a href="https://www.apex146.com" target="_blank" rel="noopener">apex146.com ↗</a></p>
+    </article>
 
     <!-- ===== CAMP 3: NVIDIA ===== -->
     <article class="camp" id="camp-3" data-elev-m="1,020" data-camp="NVDA backtest" data-side="l">
@@ -156,7 +177,7 @@
     <article class="camp" id="camp-4" data-elev-m="1,380" data-camp="Ascent Math" data-side="r">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Checkpoint 04</span><span data-elev></span><span>2026 – now</span></p>
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/ascent.webp" alt="Ascent Math logo" width="28" height="28" /><span>Checkpoint 04</span><span data-elev></span><span>2026 – now</span></p>
         <h2 class="camp__title">Ascent Math</h2>
         <p class="camp__lede">A tutoring company I co-founded with Alan Mozhoor. Pre-algebra to multivariable calc, plus Python and ML. I built the site; we teach every session.</p>
         <dl class="stats">
@@ -181,7 +202,7 @@
     <article class="camp" id="camp-5" data-elev-m="1,700" data-camp="Constellation" data-side="l">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Checkpoint 05</span><span data-elev></span><span>HackGT 13</span></p>
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/constellation.webp" alt="Constellation logo" width="28" height="28" /><span>Checkpoint 05</span><span data-elev></span><span>HackGT 13</span></p>
         <h2 class="camp__title">Constellation</h2>
         <p class="camp__lede">Meet your people, not just more people. Matches that explain themselves, verified in person with a QR handshake, drawn as a living graph.</p>
         <dl class="stats">
@@ -207,7 +228,7 @@
     <article class="camp camp--high" id="camp-6" data-elev-m="1,930" data-camp="Ari" data-side="r">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Checkpoint 06</span><span data-elev></span><span>HackATL → now</span></p>
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/ari.webp" alt="Ari logo" width="28" height="28" /><span>Checkpoint 06</span><span data-elev></span><span>HackATL → now</span></p>
         <h2 class="camp__title">Ari</h2>
         <p class="camp__lede">Code review with proof. Seven agents learn what your code is meant to do, test changes in approved sandboxes, propose the smallest fix, and a separate agent re-tests it before anything counts.</p>
         <dl class="stats">
@@ -231,12 +252,13 @@
       </figure>
     </article>
 
-    <aside class="waypoint waypoint--side" data-waypoint>
-      <span class="waypoint__dot" aria-hidden="true"></span>
-      <p class="mono waypoint__when">Side trail · Nov 2026</p>
-      <h2 class="waypoint__title">ReelBot</h2>
-      <p>Send a Reel to a Telegram bot; Claude finds the tool it pitches, reviews it in quarantine, and installs it only when I approve. <a href="https://github.com/adamissac/reelbot" target="_blank" rel="noopener">Code ↗</a></p>
-    </aside>
+    <article class="role role--side" id="xp-reelbot">
+      <div class="role__head"><p class="role__meta mono"><span>Side project</span><span>Nov 2026</span></p></div>
+      <h2 class="role__title">ReelBot</h2>
+      <p class="role__lede">Send a Reel or TikTok to a Telegram bot. Claude finds the tool it pitches, reviews it in quarantine, and installs it on my Mac only after I approve.</p>
+      <p class="tags mono">Python · Claude Code · Telegram Bot API · sandboxed installs</p>
+      <p class="links"><a href="https://github.com/adamissac/reelbot" target="_blank" rel="noopener">Code ↗</a></p>
+    </article>
 
     <div class="top-mark" id="top" data-camp="Canyon floor" data-elev-m="2,029">
       <p class="mono">Canyon floor · −2,029 m</p>
@@ -267,6 +289,7 @@
       <div class="register">
         <section>
           <h3>Education</h3>
+          <img class="reg__logo" src="/media/brand/gatech.svg" alt="Georgia Institute of Technology" height="30" />
           <p><b>Georgia Institute of Technology</b><br />B.S. Computer Science + B.S. Mathematics · May 2029<br /><span class="dim">Threads: Artificial Intelligence, Systems &amp; Architecture · GPA 4.00</span></p>
           <p class="dim">Data Structures &amp; Algorithms, Computer Organization, Discrete Math, Linear Algebra, Multivariable Calculus, OOP</p>
         </section>
