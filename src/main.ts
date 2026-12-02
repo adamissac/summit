@@ -28,5 +28,4 @@ const flags = new IntersectionObserver((es) => es.forEach((e) => {
 }), { rootMargin: '0px 0px -45% 0px' });
 document.querySelectorAll('.camp, .summit').forEach((el) => flags.observe(el));
 
-document.getElementById('printCv')?.addEventListener('click', () => window.print());
 requestAnimationFrame(() => document.body.classList.add('is-ready'));
