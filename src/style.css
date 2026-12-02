@@ -296,25 +296,21 @@ text.f-ml { fill: var(--route); }
 
 .mapwrap { position: relative; margin: 56px 0 0; }
 .mapwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.rt { width: 100%; height: auto; display: block; overflow: visible; }
-.rt-grid { stroke: var(--line); stroke-dasharray: 2 6; }
-.rt-axis { font: 11px var(--mono); fill: var(--faint); }
-.rt-rock { fill: #0f1a1e; }
-.rt-band { fill: none; stroke: rgb(156 187 199 / 22%); stroke-width: 1; }
-.rt-cliff { fill: none; stroke: rgb(213 224 228 / 60%); stroke-width: 1.6; stroke-linejoin: round; }
-.rt-rope { fill: none; stroke: var(--route); stroke-width: 2; stroke-dasharray: 1 6; stroke-linecap: round; }
-.rt-lead { stroke: var(--line-2); stroke-width: 1; }
-.rt-card { fill: #101b1f; stroke: var(--line-2); transition: stroke .2s, fill .2s; }
-.rt-name { font: 600 14px var(--sans); fill: var(--ink); }
-.rt-depth { font: 11px var(--mono); fill: var(--faint); }
-.rt-dot { fill: var(--bg-low); stroke: var(--route); stroke-width: 2; transition: fill .2s; }
-.rt-num { font: 700 10.5px var(--mono); fill: var(--route); pointer-events: none; transition: fill .2s; }
-.rt-pin--floor .rt-dot { fill: var(--route); }
-.rt-pin--floor .rt-num { fill: #160803; }
-.rt-pin:hover .rt-card, .rt-pin:focus-visible .rt-card { stroke: var(--route); fill: #152328; }
-.rt-pin:hover .rt-dot, .rt-pin:focus-visible .rt-dot { fill: var(--route); }
-.rt-pin:hover .rt-num, .rt-pin:focus-visible .rt-num { fill: #160803; }
-.rt-pin:focus-visible { outline: none; }
+.log { margin: 0; border-top: 1px solid var(--line); text-align: left; }
+.log__row {
+  display: grid; grid-template-columns: 44px minmax(0, 1.1fr) minmax(0, 1.6fr) 90px; align-items: center; gap: 20px;
+  padding: 15px 6px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background .2s;
+}
+.log__row:hover, .log__row:focus-visible { background: rgb(156 187 199 / 5%); }
+.log__n { color: var(--route); font-weight: 500; }
+.log__name { font: 600 15px/1.3 var(--sans); min-width: 0; }
+.log__name em { display: block; font-style: normal; font-size: 11px; color: var(--faint); margin-top: 3px; font-weight: 400; }
+.log__bar { position: relative; height: 1px; background: var(--line); }
+.log__bar i { position: absolute; left: 0; top: 0; height: 1px; background: var(--line-2); transition: background .2s; }
+.log__bar i::after { content: ''; position: absolute; right: -4px; top: -3.5px; width: 8px; height: 8px; border-radius: 50%; background: var(--route); box-shadow: 0 0 0 4px rgb(240 112 58 / 12%); }
+.log__row:hover .log__bar i { background: var(--route); }
+.log__d { text-align: right; color: var(--dim); font-variant-numeric: tabular-nums; }
+.log__row--floor .log__n, .log__row--floor .log__d { color: var(--ink); }
 .map__camps-unused { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
 .pin { position: absolute; display: flex; align-items: center; gap: 8px; transform: translate(-11px, -50%); text-decoration: none; text-align: left; }
 .pin--flip { flex-direction: row-reverse; transform: translate(calc(-100% + 11px), -50%); text-align: right; }
@@ -379,8 +375,8 @@ text.f-ml { fill: var(--route); }
   .panorama div:nth-child(3) { border-left: 0; }
   .panorama div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .summit { padding-top: 100px; }
-  .mapwrap { overflow-x: auto; }
-  .rt { min-width: 640px; }
+  .log__row { grid-template-columns: 30px minmax(0, 1fr) 78px; gap: 12px; }
+  .log__bar { display: none; }
   .pin__l { font-size: 12px; }
   .top-mark { min-height: 70svh; padding: 70px 0 0; }
   .foot { padding-bottom: 40px; }
