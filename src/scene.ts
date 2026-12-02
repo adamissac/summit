@@ -72,7 +72,7 @@ export function startScene(reduced: boolean) {
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     narrow = W < 900;
-    k = narrow ? Math.min(H / 820, W / 440) : Math.min(H / 500, W / 820);
+    k = Math.max(0.1, narrow ? Math.min(H / 820, W / 440) : Math.min(H / 500, W / 820));
   }
 
   /* ---------- climber pose ---------- */
@@ -141,6 +141,7 @@ export function startScene(reduced: boolean) {
   }
 
   function draw(dt: number) {
+    if (!W || !H || !Number.isFinite(shown)) { if (!Number.isFinite(shown)) shown = target; return; } // hidden or zero-size viewport
     const s = shown;
     const P = pose(s);
     // at the rim the camera frames the plateau; it pans to the wall as he drops in
@@ -539,7 +540,7 @@ export function startScene(reduced: boolean) {
       if (y < ys[i + 1]) { t = ss[i] + (ss[i + 1] - ss[i]) * ((y - ys[i]) / Math.max(1, ys[i + 1] - ys[i])); break; }
     }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) t = ss[ss.length - 1];
-    target = t;
+    if (Number.isFinite(t)) target = t;
     if (reduced) shown = target;
     // hero copy steps aside as he goes over the edge
     const hp = clamp(window.scrollY / Math.max(1, base.offsetHeight - vh));
