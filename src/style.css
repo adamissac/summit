@@ -40,8 +40,12 @@ img, video { display: block; max-width: 100%; }
 .skip:focus { top: 12px; }
 
 /* ---------- terrain + map collar ---------- */
-#topo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.6s ease; }
-.is-ready #topo { opacity: 1; }
+#scene { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+.is-ready #scene { opacity: 1; }
+.hud { position: fixed; right: 42px; bottom: 36px; z-index: 10; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; color: var(--dim); pointer-events: none; }
+.hud { transition: opacity .4s ease; }
+.is-floor .hud { opacity: 0; }
+.hud b { font: 600 34px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
 
 .collar {
   position: fixed; inset: 14px; z-index: 1; pointer-events: none;
@@ -79,21 +83,17 @@ kbd { font: 10px/1 var(--mono); color: var(--faint); border: 1px solid var(--lin
 main { position: relative; z-index: 2; width: min(1240px, 100% - var(--gutter) * 2); margin: 0 auto; padding-bottom: 40px; }
 section, article, aside { position: relative; z-index: 1; }
 
-/* ---------- the climb: pinned scene beside the scrolling route ---------- */
-.climb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 44%); column-gap: clamp(28px, 4vw, 64px); }
-.climb__col { grid-column: 1; grid-row: 1; min-width: 0; }
-.scene { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; height: 100svh; align-self: start; }
-.scene canvas { position: absolute; inset: 70px 0 54px; width: 100%; height: calc(100% - 124px); }
-.scene__hud { position: absolute; left: 0; right: 0; bottom: 30px; margin: 0; display: flex; justify-content: space-between; gap: 12px; color: var(--dim); border-top: 1px solid var(--line); padding-top: 12px; }
-.scene__hud span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.scene__hud b { font: 600 22px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+/* ---------- the descent: content on the left, the climber on the right wall ---------- */
+.climb__col { width: min(720px, 56%); }
 .top-mark { min-height: 100vh; min-height: 100svh; padding: 120px 0 0; }
 .top-mark p { margin: 0; }
 .top-mark .mono { color: var(--route); }
 .top-mark__line { font: 700 clamp(2.4rem, 4.6vw, 4.2rem)/0.95 var(--display); text-transform: uppercase; margin-top: 12px !important; }
 
 /* ---------- base camp ---------- */
-.base { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 110px 0 80px; }
+.base { height: 230vh; }
+.base__copy { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 110px 0 80px;
+  opacity: calc(1 - var(--hero-out, 0)); transform: translateY(calc(var(--hero-out, 0) * -40px)); }
 .base__meta { color: var(--dim); margin: 0 0 18px; }
 .base__name {
   margin: 0; font: 800 clamp(5rem, 11.5vw, 13rem)/0.8 var(--display);
@@ -235,7 +235,8 @@ text.f-ml { fill: var(--route); }
 .meter__note { color: var(--faint); margin: 0; }
 
 /* ---------- summit ---------- */
-.summit { padding: 140px 0 30px; text-align: center; border-top: 1px solid var(--line); }
+.summit { padding: 160px 0 30px; text-align: center; }
+.summit::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(rgb(13 21 23 / 0), #0d1517 260px); }
 .summit__flag { position: relative; width: 40px; height: 48px; margin: 0 auto 18px; }
 .summit__flag svg { width: 100%; height: 100%; overflow: visible; }
 .summit__flag path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
@@ -251,9 +252,20 @@ text.f-ml { fill: var(--route); }
 .panorama b { display: block; font: 700 clamp(2.4rem, 4.6vw, 4rem)/1 var(--display); }
 .panorama span { display: block; margin-top: 6px; font: 12px/1.3 var(--mono); color: var(--dim); }
 
-.mapwrap { position: relative; margin: 56px 0 0; aspect-ratio: 16 / 7; border: 1px solid var(--line-2); border-radius: 12px; background: rgb(10 15 19 / 70%); overflow: hidden; }
+.mapwrap { position: relative; margin: 56px 0 0; }
 .mapwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map__camps { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.rt { width: 100%; height: auto; display: block; overflow: visible; }
+.rt-rock { fill: rgb(156 187 199 / 5%); }
+.rt-cliff { fill: none; stroke: var(--line-2); stroke-width: 1.4; }
+.rt-rope { fill: none; stroke: var(--route); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.rt-pin line { stroke: var(--line-2); }
+.rt-pin circle { fill: var(--bg-low); stroke: var(--route); stroke-width: 2; transition: fill .2s; }
+.rt-pin:hover circle, .rt-pin:focus-visible circle { fill: var(--route); }
+.rt-pin text { font: 12px var(--mono); fill: var(--faint); }
+.rt-n { fill: var(--route); font-weight: 600; }
+.rt-l { fill: var(--ink); font: 600 14px var(--sans); }
+.rt-pin:hover .rt-l { text-decoration: underline; }
+.map__camps-unused { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
 .pin { position: absolute; display: flex; align-items: center; gap: 8px; transform: translate(-11px, -50%); text-decoration: none; text-align: left; }
 .pin--flip { flex-direction: row-reverse; transform: translate(calc(-100% + 11px), -50%); text-align: right; }
 .pin__n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #0c1316; border: 1.5px solid var(--route); font-size: 10px; color: var(--ink); flex: none; transition: background .2s; }
@@ -289,13 +301,13 @@ text.f-ml { fill: var(--route); }
   .top { top: 0; left: 0; right: 0; padding: 14px 18px; }
   .top nav { gap: 16px; }
   .top nav a:nth-child(3) { display: none; }
-  /* scene becomes a pinned band under the header; the route scrolls beneath it */
-  .climb { display: block; }
-  .scene { position: sticky; top: 50px; z-index: 5; height: 34svh; margin: 0 calc(var(--gutter) * -1); background: var(--bg-low); border-bottom: 1px solid var(--line); }
-  .scene canvas { inset: 0 0 30px; height: calc(100% - 30px); }
-  .scene__hud { left: var(--gutter); right: var(--gutter); bottom: 8px; border: 0; padding: 0; }
-  .scene__hud b { font-size: 16px; }
-  .base { min-height: 0; padding: 40px 0 30px; }
+  .climb__col { width: 100%; }
+  .is-below #scene { opacity: .26; }
+  .hud { right: 12px; bottom: 12px; }
+  .hud span { display: none; }
+  .hud b { font-size: 16px; background: rgb(13 21 23 / 85%); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+  .base { height: 190vh; }
+  .base__copy { justify-content: flex-start; padding-top: 96px; }
   .camp { gap: 24px; padding: 40px 0; }
   .waypoint { margin: 70px 0; }
   .stats div { padding-right: 8px; }
@@ -308,7 +320,8 @@ text.f-ml { fill: var(--route); }
   .panorama div:nth-child(3) { border-left: 0; }
   .panorama div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .summit { padding-top: 100px; }
-  .mapwrap { aspect-ratio: 4 / 5; }
+  .mapwrap { overflow-x: auto; }
+  .rt { min-width: 640px; }
   .pin__l { font-size: 12px; }
   .top-mark { min-height: 70svh; padding: 70px 0 0; }
   .foot { padding-bottom: 40px; }
@@ -330,10 +343,11 @@ text.f-ml { fill: var(--route); }
   @page { margin: 14mm 16mm; }
   :root { --ink: #111; --dim: #444; --faint: #666; --line: #ccc; --line-2: #bbb; }
   body { background: #fff !important; color: #111; font-size: 11pt; }
-  #topo, .collar, .top, .alti, .base__mtn, .profile, .camp__view, .waypoint__dot, .camp__flag, .base__cta, .base__hint, .summit__flag, .mapwrap, .signoff__links .btn:not(.btn--solid), #printCv, .skip { display: none !important; }
+  #scene, .hud, .collar, .top, .alti, .base__mtn, .profile, .camp__view, .waypoint__dot, .camp__flag, .base__cta, .base__hint, .summit__flag, .mapwrap, .signoff__links .btn:not(.btn--solid), #printCv, .skip { display: none !important; }
   .js .camp .camp__text, .js .waypoint, .js .register section, .js .panorama { opacity: 1 !important; transform: none !important; }
   main { width: 100%; padding: 0; }
   .base { height: auto; }
+  .base__copy { position: static; min-height: 0; opacity: 1 !important; transform: none !important; padding: 0; }
   .base__stage { position: static; height: auto; padding: 0 0 8mm; }
   .base__end { display: none; }
   .base__name { font-size: 40pt; }

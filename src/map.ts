@@ -1,108 +1,45 @@
-// Summit overview: a plan-view contour map of the whole mountain, with the
-// route and every camp plotted. Camps are real links back down the page.
-import { contours, terrain } from './topo';
+// Route topo for the canyon floor: the whole descent drawn side-on, like a
+// climber's route diagram. Every checkpoint is a link back to its project.
+import { CAMP_AT } from './scene';
 
-export function startMap(getCampP: () => number[]) {
-  const canvas = document.getElementById('map') as HTMLCanvasElement | null;
-  const list = document.getElementById('mapCamps');
-  if (!canvas || !list) return;
-  const ctx = canvas.getContext('2d')!;
-  const camps = Array.from(document.querySelectorAll<HTMLElement>('[data-camp]'));
+export function startMap() {
+  const host = document.getElementById('mapCamps');
+  if (!host) return;
+  const camps = Array.from(document.querySelectorAll<HTMLElement>('main [data-camp]'));
+  const W = 1000, H = 420, x0 = 70, x1 = 930, yTop = 70, yBot = 360;
+  const wallAt = (t: number) => ({ x: x0 + t * (x1 - x0), y: yTop + Math.pow(t, 0.92) * (yBot - yTop) });
 
-  // switchback trail in unit coords: trailhead bottom-left, peak upper-right
-  const ctrl = [
-    [0.05, 0.9], [0.27, 0.84], [0.17, 0.7], [0.42, 0.66], [0.33, 0.52],
-    [0.57, 0.5], [0.5, 0.38], [0.68, 0.36], [0.62, 0.25], [0.74, 0.2],
-  ];
-  const dense: Array<{ x: number; y: number; l: number }> = [];
-  for (let i = 0; i < ctrl.length - 1; i++) {
-    const p0 = ctrl[i - 1] || ctrl[i], p1 = ctrl[i], p2 = ctrl[i + 1], p3 = ctrl[i + 2] || p2;
-    for (let k = 0; k < 40; k++) {
-      const t = k / 40, t2 = t * t, t3 = t2 * t;
-      const c = (a: number, b: number, cc: number, d: number) => 0.5 * (2 * b + (-a + cc) * t + (2 * a - 5 * b + 4 * cc - d) * t2 + (-a + 3 * b - 3 * cc + d) * t3);
-      dense.push({ x: c(p0[0], p1[0], p2[0], p3[0]), y: c(p0[1], p1[1], p2[1], p3[1]), l: 0 });
-    }
+  // cliff line: jagged, stepping down left to right
+  let cliff = `M0 ${yTop}L${x0} ${yTop}`;
+  for (let i = 1; i <= 80; i++) {
+    const t = i / 80, p = wallAt(t);
+    cliff += `L${(p.x + Math.sin(i * 2.3) * 4).toFixed(1)} ${(p.y + Math.sin(i * 1.7) * 3).toFixed(1)}`;
   }
-  dense.push({ x: ctrl[ctrl.length - 1][0], y: ctrl[ctrl.length - 1][1], l: 0 });
-  let aspect = 16 / 7;
-  const measure = () => {
-    for (let i = 1; i < dense.length; i++) {
-      const dx = (dense[i].x - dense[i - 1].x) * aspect, dy = dense[i].y - dense[i - 1].y;
-      dense[i].l = dense[i - 1].l + Math.hypot(dx, dy);
-    }
-  };
-  const route = (p: number) => {
-    const L = dense[dense.length - 1].l * Math.min(1, Math.max(0, p));
-    let i = 1;
-    while (i < dense.length - 1 && dense[i].l < L) i++;
-    const a = dense[i - 1], b = dense[i], f = b.l === a.l ? 0 : (L - a.l) / (b.l - a.l);
-    return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
-  };
-
-  function draw() {
-    const W = canvas!.clientWidth, H = canvas!.clientHeight;
-    if (!W || !H) return;
-    aspect = W / H;
-    measure();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas!.width = W * dpr; canvas!.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    const cell = 8, cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
-    const v = new Float32Array((cols + 1) * (rows + 1));
-    const peak = route(1);
-    for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) {
-      const x = (i * cell) / W, y = (j * cell) / H;
-      const dx = (x - peak.x) * aspect * 0.62, dy = (y - peak.y) * 1.05;
-      const r = Math.sqrt(dx * dx + dy * dy);
-      // a broad massif with a sharp summit, roughened by the same noise as the page
-      v[j * (cols + 1) + i] = 2.2 * Math.exp(-r * 2.6) + 0.22 * terrain(x * 2.4, y * 1.6, 3.1) * (0.4 + r);
-    }
-    for (let k = 0; k < 34; k++) {
-      const lvl = -0.2 + k * 0.07;
-      const index = k % 5 === 0;
-      ctx.beginPath();
-      contours(v, cols, rows, cell, lvl, ctx);
-      ctx.lineWidth = index ? 1.1 : 0.6;
-      ctx.strokeStyle = index ? 'rgba(170,198,208,.34)' : 'rgba(150,180,192,.16)';
-      ctx.stroke();
-    }
-    // route
-    ctx.beginPath();
-    for (let i = 0; i <= 200; i++) {
-      const q = route(i / 200);
-      i ? ctx.lineTo(q.x * W, q.y * H) : ctx.moveTo(q.x * W, q.y * H);
-    }
-    ctx.setLineDash([5, 5]);
-    ctx.lineWidth = 1.6;
-    ctx.strokeStyle = '#f0703a';
-    ctx.stroke();
-    ctx.setLineDash([]);
-    place(W, H);
+  cliff += `L${W} ${yBot}`;
+  let rope = '';
+  for (let i = 0; i <= 80; i++) {
+    const p = wallAt(i / 80);
+    rope += `${i ? 'L' : 'M'}${(p.x - 14).toFixed(1)} ${(p.y - 8).toFixed(1)}`;
   }
 
-  function place(W: number, H: number) {
-    const ps = getCampP();
-    list!.innerHTML = '';
-    camps.forEach((c, i) => {
-      const p = ps[i] ?? i / (camps.length - 1);
-      const q = route(p);
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = `#${c.id}`;
-      const summit = c.id === 'summit';
-      a.className = summit ? 'pin pin--summit' : 'pin';
-      a.style.left = `${(q.x * W).toFixed(1)}px`;
-      a.style.top = `${(q.y * H).toFixed(1)}px`;
-      // alternate label sides along the switchbacks so neighbours don't collide
-      if (summit ? false : (q.x > 0.7 || i % 2 === 1)) a.classList.add('pin--flip');
-      a.innerHTML = `<span class="pin__n mono">${summit ? '▲' : String(i + 1).padStart(2, '0')}</span><span class="pin__l">${c.dataset.camp}<em class="mono">${c.dataset.elevM} m</em></span>`;
-      li.appendChild(a);
-      list!.appendChild(li);
-    });
-  }
+  const pins = camps.map((c, i) => {
+    const t = CAMP_AT[i] ?? 1;
+    const p = wallAt(t);
+    const floor = i === camps.length - 1;
+    const up = i % 2 === 0;
+    const ly = up ? p.y - 52 : p.y + 40;
+    const label = floor ? 'Floor' : String(i + 1).padStart(2, '0');
+    return `<a href="#${c.id}" class="rt-pin" aria-label="${floor ? 'Canyon floor' : `Checkpoint ${label}: ${c.dataset.camp}`}, minus ${c.dataset.elevM} metres">
+      <line x1="${p.x - 14}" y1="${p.y - 8}" x2="${p.x - 14}" y2="${up ? ly + 10 : ly - 26}"/>
+      <circle cx="${p.x - 14}" cy="${p.y - 8}" r="6"/>
+      <text x="${p.x - 14}" y="${ly}" text-anchor="middle"><tspan class="rt-n">${label}</tspan><tspan x="${p.x - 14}" dy="16" class="rt-l">${floor ? 'Canyon floor' : c.dataset.camp}</tspan><tspan x="${p.x - 14}" dy="14" class="rt-d">−${c.dataset.elevM} m</tspan></text>
+    </a>`;
+  }).join('');
 
-  let t = 0;
-  new ResizeObserver(() => { clearTimeout(t); t = window.setTimeout(draw, 80); }).observe(canvas);
-  draw();
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="rt" role="img" aria-label="Side view of the descent with every checkpoint">
+    <path class="rt-rock" d="${cliff}L${W} ${H}L0 ${H}Z"/>
+    <path class="rt-cliff" d="${cliff}"/>
+    <path class="rt-rope" d="${rope}"/>
+    ${pins}
+  </svg>`;
 }

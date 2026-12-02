@@ -3,8 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './style.css';
-import { startTopo } from './topo';
-import { startScene, CAMP_AT } from './scene';
+import { startScene } from './scene';
 import { startViewers, startChart, startMeter } from './media';
 import { startMap } from './map';
 
@@ -12,12 +11,11 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 if (reduced) document.documentElement.classList.add('reduced');
 
-startTopo(document.getElementById('topo') as HTMLCanvasElement);
 startScene(reduced);
 startViewers(reduced);
 startChart(reduced);
 startMeter();
-startMap(() => CAMP_AT);
+startMap();
 
 // sections settle in as you reach them
 const io = new IntersectionObserver((es) => es.forEach((e) => {

@@ -7,7 +7,7 @@
   <meta name="description" content="Adam Issac: CS + Math at Georgia Tech. ML systems, security agents and education products, laid out as a climb." />
   <meta name="theme-color" content="#0b1114" />
   <meta property="og:title" content="Adam Issac — the route so far" />
-  <meta property="og:description" content="CS + Math at Georgia Tech. Six camps, one summit." />
+  <meta property="og:description" content="CS + Math at Georgia Tech. A rappel into the canyon, one checkpoint per project." />
   <meta property="og:image" content="https://adam-issac.vercel.app/og.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -16,7 +16,8 @@
 <body>
   <a class="skip" href="#summit">Skip to the summit overview</a>
 
-  <canvas id="topo" aria-hidden="true"></canvas>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <p class="hud mono" aria-hidden="true"><span id="sceneCamp">The rim</span><b><span id="alti">0</span> m</b></p>
 
   <!-- map collar: survey-sheet ticks around the viewport -->
   <div class="collar" aria-hidden="true">
@@ -42,25 +43,23 @@
 
   <main id="route">
    <div class="climb">
-    <aside class="scene" aria-hidden="true">
-      <canvas id="scene"></canvas>
-      <p class="scene__hud mono"><span id="sceneCamp">Base camp</span><b><span id="alti">0</span> m</b></p>
-    </aside>
     <div class="climb__col">
 
     <!-- ===== BASE CAMP ===== -->
     <section class="base" id="base">
-      <p class="base__meta mono">Base camp · 0 m · Georgia Tech, Atlanta</p>
+     <div class="base__copy">
+      <p class="base__meta mono">The rim · 0 m · Georgia Tech, Atlanta</p>
       <h1 class="base__name" aria-label="Adam Issac">
         <span class="line"><span>Adam</span></span>
         <span class="line"><span>Issac</span></span>
       </h1>
       <p class="base__lede">CS + Math at Georgia Tech. I build machine learning systems and ship them as products people actually use.</p>
       <div class="base__cta">
-        <a class="btn btn--solid" href="#camp-1">Start the climb</a>
-        <a class="btn" href="#summit">Jump to the summit</a>
+        <a class="btn btn--solid" href="#camp-1">Drop in</a>
+        <a class="btn" href="#summit">Skip to the floor</a>
       </div>
-      <p class="base__hint mono" aria-hidden="true"><span>↓</span> scroll to push it up the hill</p>
+      <p class="base__hint mono" aria-hidden="true"><span>↓</span> scroll to rappel in</p>
+     </div>
     </section>
 
     <!-- waypoint -->
@@ -75,7 +74,7 @@
     <article class="camp" id="camp-1" data-elev-m="340" data-camp="Beyond Accuracy" data-side="l">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 01</span><span data-elev></span><span>2025</span></p>
+        <p class="camp__meta mono"><span>Checkpoint 01</span><span data-elev></span><span>2025</span></p>
         <h2 class="camp__title">Beyond Accuracy</h2>
         <p class="camp__lede">A heart disease model scored 89% accuracy and still missed 91% of the sick patients. Finding out why, and fixing it, was the project.</p>
         <dl class="stats">
@@ -101,7 +100,7 @@
     <article class="camp" id="camp-2" data-elev-m="690" data-camp="PyPath" data-side="r">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 02</span><span data-elev></span><span>2025 – now</span></p>
+        <p class="camp__meta mono"><span>Checkpoint 02</span><span data-elev></span><span>2025 – now</span></p>
         <h2 class="camp__title">PyPath</h2>
         <p class="camp__lede">Two courses, one winding trail through Python. Free, in the browser, with tools for the teachers running the class.</p>
         <dl class="stats">
@@ -134,7 +133,7 @@
     <article class="camp" id="camp-3" data-elev-m="1,020" data-camp="NVDA backtest" data-side="l">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 03</span><span data-elev></span><span>2026</span></p>
+        <p class="camp__meta mono"><span>Checkpoint 03</span><span data-elev></span><span>2026</span></p>
         <h2 class="camp__title">Can a model beat holding NVDA?</h2>
         <p class="camp__lede">Ridge to Transformer, 80 strategies, every leak I could find closed. Honest answer: no. Proving that properly was the project.</p>
         <dl class="stats">
@@ -157,7 +156,7 @@
     <article class="camp" id="camp-4" data-elev-m="1,380" data-camp="Ascent Math" data-side="r">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 04</span><span data-elev></span><span>2026 – now</span></p>
+        <p class="camp__meta mono"><span>Checkpoint 04</span><span data-elev></span><span>2026 – now</span></p>
         <h2 class="camp__title">Ascent Math</h2>
         <p class="camp__lede">A tutoring company I co-founded with Alan Mozhoor. Pre-algebra to multivariable calc, plus Python and ML. I built the site; we teach every session.</p>
         <dl class="stats">
@@ -182,7 +181,7 @@
     <article class="camp" id="camp-5" data-elev-m="1,700" data-camp="Constellation" data-side="l">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 05</span><span data-elev></span><span>HackGT 13</span></p>
+        <p class="camp__meta mono"><span>Checkpoint 05</span><span data-elev></span><span>HackGT 13</span></p>
         <h2 class="camp__title">Constellation</h2>
         <p class="camp__lede">Meet your people, not just more people. Matches that explain themselves, verified in person with a QR handshake, drawn as a living graph.</p>
         <dl class="stats">
@@ -208,7 +207,7 @@
     <article class="camp camp--high" id="camp-6" data-elev-m="1,930" data-camp="Ari" data-side="r">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 06 · high camp</span><span data-elev></span><span>HackATL → now</span></p>
+        <p class="camp__meta mono"><span>Checkpoint 06</span><span data-elev></span><span>HackATL → now</span></p>
         <h2 class="camp__title">Ari</h2>
         <p class="camp__lede">Code review with proof. Seven agents learn what your code is meant to do, test changes in approved sandboxes, propose the smallest fix, and a separate agent re-tests it before anything counts.</p>
         <dl class="stats">
@@ -239,31 +238,30 @@
       <p>Send a Reel to a Telegram bot; Claude finds the tool it pitches, reviews it in quarantine, and installs it only when I approve. <a href="https://github.com/adamissac/reelbot" target="_blank" rel="noopener">Code ↗</a></p>
     </aside>
 
-    <div class="top-mark" id="top" data-camp="Summit" data-elev-m="2,029">
-      <p class="mono">Summit · 2,029 m</p>
-      <p class="top-mark__line">Made it. Here’s the view.</p>
+    <div class="top-mark" id="top" data-camp="Canyon floor" data-elev-m="2,029">
+      <p class="mono">Canyon floor · −2,029 m</p>
+      <p class="top-mark__line">Touched down. Here’s everything.</p>
     </div>
     </div>
    </div>
 
     <!-- ===== SUMMIT ===== -->
     <section class="summit" id="summit">
-      <div class="summit__flag" data-marker aria-hidden="true">
+      <div class="summit__flag" data-marker aria-hidden="true" hidden>
         <svg viewBox="0 0 40 48"><path d="M8 46V4" /><path class="summit__cloth" d="M8 5h24l-6 7 6 7H8" /></svg>
       </div>
-      <p class="mono summit__meta">Summit · 2,029 m · class of 2029</p>
-      <h2 class="summit__title">The view from up here</h2>
+      <p class="mono summit__meta">Canyon floor · −2,029 m · class of 2029</p>
+      <h2 class="summit__title">The view from down here</h2>
 
       <div class="panorama" role="list">
         <div role="listitem"><b>4.00</b><span>GPA, CS + Math</span></div>
         <div role="listitem"><b>600+</b><span>students reached</span></div>
         <div role="listitem"><b>2</b><span>companies co-founded</span></div>
-        <div role="listitem"><b>6</b><span>camps, shipped</span></div>
+        <div role="listitem"><b>6</b><span>checkpoints, shipped</span></div>
       </div>
 
       <div class="mapwrap">
-        <canvas id="map" aria-hidden="true"></canvas>
-        <ol class="map__camps" id="mapCamps" aria-label="Route overview: jump to a camp"></ol>
+        <div class="map__camps" id="mapCamps" role="navigation" aria-label="Route overview: jump to a checkpoint"></div>
       </div>
 
       <div class="register">
@@ -300,7 +298,7 @@
       </div>
 
       <div class="signoff">
-        <p class="signoff__line">Sign the summit register.</p>
+        <p class="signoff__line">Leave a note at the bottom.</p>
         <div class="signoff__links">
           <a class="btn btn--solid" href="mailto:aissac8@gatech.edu">aissac8@gatech.edu</a>
           <a class="btn" href="https://www.linkedin.com/in/adamissac" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -309,7 +307,7 @@
         </div>
       </div>
       <footer class="foot mono">
-        <span>Contours are generated from simplex noise in your browser.</span>
+        <span>The canyon, the rope and the climber are drawn live in your browser.</span>
         <span>© 2026 Adam Issac</span>
       </footer>
     </section>
