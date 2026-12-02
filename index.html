@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adam Issac — the route so far</title>
-  <meta name="description" content="Adam Issac: CS + Math at Georgia Tech. ML systems, security agents and education products, laid out as a climb." />
-  <meta name="theme-color" content="#0b1114" />
+  <meta name="description" content="Adam Issac: CS + Math at Georgia Tech. Machine learning systems, security agents and education products, laid out as one mountain." />
+  <meta name="theme-color" content="#0e0d0b" />
   <meta property="og:title" content="Adam Issac — the route so far" />
-  <meta property="og:description" content="CS + Math at Georgia Tech. Seven camps, one summit." />
+  <meta property="og:description" content="CS + Math at Georgia Tech. Six camps, one summit." />
   <meta property="og:image" content="https://adam-issac.vercel.app/og.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -15,20 +15,11 @@
 </head>
 <body>
   <a class="skip" href="#summit">Skip to the summit overview</a>
-
-  <canvas id="topo" aria-hidden="true"></canvas>
-
-  <!-- map collar: survey-sheet ticks around the viewport -->
-  <div class="collar" aria-hidden="true">
-    <span class="collar__tl">33°46′32″N</span>
-    <span class="collar__tr">84°23′47″W</span>
-    <span class="collar__bl">sheet 01 · Atlanta quad</span>
-    <span class="collar__br">contour interval 40 m</span>
-  </div>
+  <canvas id="paper" aria-hidden="true"></canvas>
 
   <header class="top">
-    <a class="mark" href="#base" aria-label="Adam Issac, back to base camp">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9.5 6l4 7 2.5-4L22 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.2 10.4 9.5 6l2 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <a class="mark" href="#hero" aria-label="Adam Issac, back to the top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9.5 6l4 7 2.5-4L22 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
       <span>Adam Issac</span>
     </a>
     <nav aria-label="Primary">
@@ -39,64 +30,50 @@
     </nav>
   </header>
 
-  <div class="alti" aria-hidden="true">
-    <span class="alti__label">elev</span>
-    <span class="alti__value"><span id="alti">0</span> m</span>
-  </div>
+  <!-- ===== HERO: a pinned scroll scene ===== -->
+  <section class="hero" id="hero" aria-label="Introduction">
+    <div class="hero__stage">
+      <canvas id="model" aria-hidden="true"></canvas>
+      <div class="hero__pins" id="heroPins" aria-hidden="true"></div>
+
+      <div class="hero__intro" data-phase="a">
+        <p class="hero__coords mono">33°46′32″N · 84°23′47″W · Georgia Tech</p>
+        <h1 class="hero__name">Adam<br /><em>Issac</em></h1>
+        <p class="hero__lede">CS + Math at Georgia Tech. I build machine learning systems and ship them as products people use.</p>
+        <p class="hero__cue mono"><span aria-hidden="true">↓</span> scroll to raise the map</p>
+      </div>
+
+      <p class="hero__caption" data-phase="b">Everything I’ve built so far,<br />as one mountain.</p>
+
+      <div class="hero__end" data-phase="c">
+        <p class="hero__caption hero__caption--small">Six camps. Summit at 2,029&nbsp;m.</p>
+        <a class="btn btn--solid" href="#camp-1">Start at base camp</a>
+      </div>
+
+      <div class="hero__scale mono" aria-hidden="true">
+        <span>0</span><i></i><span>1 km</span>
+        <b>contour interval 92 m</b>
+      </div>
+    </div>
+  </section>
 
   <main id="route">
-    <svg class="trail" id="trail" aria-hidden="true">
-      <path class="trail__ahead" />
-      <path class="trail__done" />
-      <g class="climber" id="climber">
-        <g class="climber__body">
-          <circle cx="0" cy="-17" r="2.6" />
-          <path class="climber__pack" d="M-4.6 -13.5h4v7.2h-4z" />
-          <path d="M-0.6 -14.2 0.8 -6.2" />
-          <path class="climber__leg-a" d="M0.8 -6.2 -1.6 0" />
-          <path class="climber__leg-b" d="M0.8 -6.2 3 0" />
-          <path class="climber__arm" d="M0 -12 4.2 -8.6" />
-          <path class="climber__pole" d="M4.2 -8.6 5.6 0.4" />
-        </g>
-      </g>
-    </svg>
-
-    <!-- ===== BASE CAMP ===== -->
-    <section class="base" id="base">
-      <p class="base__meta mono">Base camp · 0 m · Georgia Tech, Atlanta</p>
-      <h1 class="base__name" aria-label="Adam Issac">
-        <span class="line"><span>Adam</span></span>
-        <span class="line"><span>Issac</span></span>
-      </h1>
-      <p class="base__lede">CS + Math at Georgia Tech. I build machine learning systems and ship them as products people actually use.</p>
-      <div class="base__cta">
-        <a class="btn btn--solid" href="#camp-1">Start the climb</a>
-        <a class="btn" href="#summit">Jump to the summit</a>
-      </div>
-      <p class="base__hint mono" aria-hidden="true">move your cursor · the terrain moves with you</p>
-      <svg class="base__mtn" id="heroMtn" viewBox="0 0 640 400" aria-hidden="true"></svg>
-      <div class="base__trailhead" data-trailhead aria-hidden="true"></div>
-    </section>
-
-    <!-- waypoint -->
     <aside class="waypoint" data-waypoint>
-      <span class="waypoint__dot" aria-hidden="true"></span>
       <p class="mono waypoint__when">Aug 2023 – May 2025</p>
       <h2 class="waypoint__title">Stanford Biodesign · Researcher</h2>
       <p>Modeled who gets access to computer science: 5,000+ education records, 10 communities, findings presented to 300+ at a national conference.</p>
     </aside>
 
-    <!-- ===== CAMP 1: Heart ===== -->
-    <article class="camp" id="camp-1" data-camp="Beyond Accuracy" data-side="l">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+    <!-- ===== CAMP 1 ===== -->
+    <article class="camp" id="camp-1" data-camp="Beyond Accuracy" data-elev-m="340" data-side="l">
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 01</span><span data-elev></span><span>2025</span></p>
+        <p class="camp__meta mono"><span>Camp 01</span><span>340 m</span><span>2025</span></p>
         <h2 class="camp__title">Beyond Accuracy</h2>
-        <p class="camp__lede">A heart disease model scored 89% accuracy and caught 9% of sick patients. Finding out why became my first published paper.</p>
+        <p class="camp__lede">A heart disease model scored 89% accuracy and still missed 91% of the sick patients. Finding out why, and fixing it, was the project.</p>
         <dl class="stats">
           <div><dt>sick patients caught</dt><dd>65.2% <small>from 9.1%</small></dd></div>
-          <div><dt>"nobody is sick" baseline</dt><dd>89.3%</dd></div>
-          <div><dt>published</dt><dd>IJISRT ’25</dd></div>
+          <div><dt>“nobody is sick” baseline</dt><dd>89.3%</dd></div>
+          <div><dt>random forest ROC-AUC</dt><dd>0.79</dd></div>
         </dl>
         <p class="tags mono">scikit-learn · pandas · CDC BRFSS · class weighting · threshold tuning</p>
         <p class="links"><a href="https://github.com/adamissac/heart-disease-imbalanced-ml" target="_blank" rel="noopener">Code ↗</a></p>
@@ -112,11 +89,10 @@
       </figure>
     </article>
 
-    <!-- ===== CAMP 2: PyPath ===== -->
-    <article class="camp" id="camp-2" data-camp="PyPath" data-side="r">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+    <!-- ===== CAMP 2 ===== -->
+    <article class="camp" id="camp-2" data-camp="PyPath" data-elev-m="690" data-side="r">
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 02</span><span data-elev></span><span>2025 – now</span></p>
+        <p class="camp__meta mono"><span>Camp 02</span><span>690 m</span><span>2025 – now</span></p>
         <h2 class="camp__title">PyPath</h2>
         <p class="camp__lede">Two courses, one winding trail through Python. Free, in the browser, with tools for the teachers running the class.</p>
         <dl class="stats">
@@ -139,17 +115,15 @@
     </article>
 
     <aside class="waypoint" data-waypoint>
-      <span class="waypoint__dot" aria-hidden="true"></span>
       <p class="mono waypoint__when">Jun 2025 – now</p>
       <h2 class="waypoint__title">Apex146 · Software engineering intern</h2>
       <p>XGBoost models over 45+ engineered features to find undervalued MotoGP riders, and an ETL over 400K+ records that turned ~40 analyst hours into 20 minutes a season.</p>
     </aside>
 
-    <!-- ===== CAMP 3: NVIDIA ===== -->
-    <article class="camp" id="camp-3" data-camp="NVDA backtest" data-side="l">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+    <!-- ===== CAMP 3 ===== -->
+    <article class="camp" id="camp-3" data-camp="NVDA backtest" data-elev-m="1,020" data-side="l">
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 03</span><span data-elev></span><span>2026</span></p>
+        <p class="camp__meta mono"><span>Camp 03</span><span>1,020 m</span><span>2026</span></p>
         <h2 class="camp__title">Can a model beat holding NVDA?</h2>
         <p class="camp__lede">Ridge to Transformer, 80 strategies, every leak I could find closed. Honest answer: no. Proving that properly was the project.</p>
         <dl class="stats">
@@ -168,11 +142,10 @@
       </figure>
     </article>
 
-    <!-- ===== CAMP 4: Ascent Math ===== -->
-    <article class="camp" id="camp-4" data-camp="Ascent Math" data-side="r">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+    <!-- ===== CAMP 4 ===== -->
+    <article class="camp" id="camp-4" data-camp="Ascent Math" data-elev-m="1,380" data-side="r">
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 04</span><span data-elev></span><span>2026 – now</span></p>
+        <p class="camp__meta mono"><span>Camp 04</span><span>1,380 m</span><span>2026 – now</span></p>
         <h2 class="camp__title">Ascent Math</h2>
         <p class="camp__lede">A tutoring company I co-founded with Alan Mozhoor. Pre-algebra to multivariable calc, plus Python and ML. I built the site; we teach every session.</p>
         <dl class="stats">
@@ -193,18 +166,10 @@
       </figure>
     </article>
 
-    <aside class="waypoint" data-waypoint>
-      <span class="waypoint__dot" aria-hidden="true"></span>
-      <p class="mono waypoint__when">Fall 2026</p>
-      <h2 class="waypoint__title">Three hackathons, three months</h2>
-      <p>HackGT 13, Hacklanta ’26, HackATL. Each one pushed the next project further up.</p>
-    </aside>
-
-    <!-- ===== CAMP 5: Constellation ===== -->
-    <article class="camp" id="camp-5" data-camp="Constellation" data-side="l">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+    <!-- ===== CAMP 5 ===== -->
+    <article class="camp" id="camp-5" data-camp="Constellation" data-elev-m="1,700" data-side="l">
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 05</span><span data-elev></span><span>HackGT 13</span></p>
+        <p class="camp__meta mono"><span>Camp 05</span><span>1,700 m</span><span>HackGT 13</span></p>
         <h2 class="camp__title">Constellation</h2>
         <p class="camp__lede">Meet your people, not just more people. Matches that explain themselves, verified in person with a QR handshake, drawn as a living graph.</p>
         <dl class="stats">
@@ -226,40 +191,12 @@
       </figure>
     </article>
 
-    <!-- ===== CAMP 6: Omen ===== -->
-    <article class="camp" id="camp-6" data-camp="Omen AI" data-side="r">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+    <!-- ===== CAMP 6: Ari ===== -->
+    <article class="camp camp--high" id="camp-6" data-camp="Ari" data-elev-m="1,930" data-side="r">
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 06</span><span data-elev></span><span>Hacklanta ’26</span></p>
-        <h2 class="camp__title">Omen AI</h2>
-        <p class="camp__lede">Find it, prove it, fix it, prove the fix. Red, blue and verify agents work an owned lab bank app while a Double DQN picks the defense.</p>
-        <dl class="stats">
-          <div><dt>seeded flaws proven, then closed</dt><dd>10 / 10</dd></div>
-          <div><dt>breach rate, DQN vs rules (sim)</dt><dd>5.6% <small>vs 35.6%</small></dd></div>
-          <div><dt>my part</dt><dd class="dd-sm">the whole RL stack</dd></div>
-        </dl>
-        <p class="tags mono">PyTorch · Gymnasium · FastAPI · Next.js · Claude agents</p>
-        <p class="links"><a href="https://omen-ai-security.vercel.app" target="_blank" rel="noopener">omen-ai-security.vercel.app ↗</a></p>
-      </div>
-      <figure class="camp__view">
-        <div class="viewer" data-viewer>
-          <div class="viewer__bar"><span class="viewer__url mono">omen-ai-security.vercel.app</span><div class="viewer__tabs" role="tablist" aria-label="Omen AI previews"></div></div>
-          <div class="viewer__stage">
-            <div class="pane" data-kind="video" data-label="Trailer" data-src="/media/omen-trailer.mp4" data-poster="/media/omen-trailer.jpg" data-alt="Omen AI trailer"></div>
-            <div class="pane" data-kind="image" data-label="Proof" data-src="/media/omen-proof.webp" data-alt="Verification screen: HTTP 200 before the fix, HTTP 404 after"></div>
-            <div class="pane" data-kind="image" data-label="App" data-src="/media/omen-home.webp" data-alt="Omen AI workspace sign-in"></div>
-          </div>
-        </div>
-      </figure>
-    </article>
-
-    <!-- ===== CAMP 7: Ari ===== -->
-    <article class="camp camp--high" id="camp-7" data-camp="Ari" data-side="l">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
-      <div class="camp__text">
-        <p class="camp__meta mono"><span>Camp 07 · high camp</span><span data-elev></span><span>HackATL → now</span></p>
+        <p class="camp__meta mono"><span>Camp 06 · high camp</span><span>1,930 m</span><span>HackATL → now</span></p>
         <h2 class="camp__title">Ari</h2>
-        <p class="camp__lede">An AI engineering and security team for your codebase. Seven agents learn what the code is meant to do, attack it in sandboxes, patch it, and make a separate agent prove every fix.</p>
+        <p class="camp__lede">Code review with proof. Seven agents learn what your code is meant to do, test changes in approved sandboxes, propose the smallest fix, and a separate agent re-tests it before anything counts.</p>
         <dl class="stats">
           <div><dt>planted bugs caught, zero false alarms</dt><dd>9 / 9</dd></div>
           <div><dt>full seven-agent run</dt><dd>~$0.05</dd></div>
@@ -269,43 +206,39 @@
         <p class="links"><a href="https://ari-ai-lake.vercel.app" target="_blank" rel="noopener">ari-ai-lake.vercel.app ↗</a><a href="https://github.com/adamissac/ari" target="_blank" rel="noopener">Code ↗</a></p>
       </div>
       <figure class="camp__view">
-        <div class="viewer" data-viewer>
-          <div class="viewer__bar"><span class="viewer__url mono">ari-ai-lake.vercel.app</span><div class="viewer__tabs" role="tablist" aria-label="Ari previews"></div></div>
+        <div class="viewer viewer--dark" data-viewer>
+          <div class="viewer__bar"><span class="viewer__url mono">ari · code review with proof</span><div class="viewer__tabs" role="tablist" aria-label="Ari previews"></div></div>
           <div class="viewer__stage">
-            <div class="pane" data-kind="video" data-label="Reviewer" data-src="/media/ari-explainer.mp4" data-poster="/media/ari-explainer.jpg" data-alt="Ari explainer: the code reviewer writes the smallest fix and reruns every test"></div>
-            <div class="pane" data-kind="video" data-label="Defender" data-src="/media/ari-defender.mp4" data-poster="/media/ari-defender.jpg" data-alt="Ari explainer: an AI defender scored on stopping attacks"></div>
-            <div class="pane" data-kind="image" data-label="Console" data-src="/media/ari-review.webp" data-alt="Ari console reviewing a payment change, findings verified"></div>
-            <div class="pane" data-kind="scroll" data-label="Site" data-src="/media/ari-full.webp" data-alt="Ari landing page over a topographic background"></div>
+            <div class="pane" data-kind="image" data-label="Home" data-src="/media/ari-home.webp" data-alt="Ari landing page: Code review. With proof."></div>
+            <div class="pane" data-kind="image" data-label="Repair" data-src="/media/ari-repair.webp" data-alt="From finding to repair: a missing ownership check, the proposed change, and an independent re-test" data-fit="contain"></div>
+            <div class="pane" data-kind="image" data-label="Agents" data-src="/media/ari-roles.webp" data-alt="Seven roles, shared context: Scout, Probe, Trace, Diagnose, Patch, Verify, Fortify" data-fit="contain"></div>
+            <div class="pane" data-kind="scroll" data-label="Full page" data-src="/media/ari-full.webp" data-alt="The full Ari landing page"></div>
           </div>
         </div>
       </figure>
     </article>
 
     <aside class="waypoint waypoint--side" data-waypoint>
-      <span class="waypoint__dot" aria-hidden="true"></span>
       <p class="mono waypoint__when">Side trail · Nov 2026</p>
       <h2 class="waypoint__title">ReelBot</h2>
       <p>Send a Reel to a Telegram bot; Claude finds the tool it pitches, reviews it in quarantine, and installs it only when I approve. <a href="https://github.com/adamissac/reelbot" target="_blank" rel="noopener">Code ↗</a></p>
     </aside>
 
     <!-- ===== SUMMIT ===== -->
-    <section class="summit" id="summit" data-camp="Summit" data-side="c">
-      <div class="summit__flag" data-marker aria-hidden="true">
-        <svg viewBox="0 0 40 48"><path d="M8 46V4" /><path class="summit__cloth" d="M8 5h24l-6 7 6 7H8" /></svg>
-      </div>
-      <p class="mono summit__meta">Summit · <span data-elev></span> · class of 2029</p>
+    <section class="summit" id="summit" data-camp="Summit" data-elev-m="2,029">
+      <p class="mono summit__meta">Summit · 2,029 m · class of 2029</p>
       <h2 class="summit__title">The view from up here</h2>
 
       <div class="panorama" role="list">
         <div role="listitem"><b>4.00</b><span>GPA, CS + Math</span></div>
         <div role="listitem"><b>600+</b><span>students reached</span></div>
-        <div role="listitem"><b>7</b><span>camps, shipped</span></div>
-        <div role="listitem"><b>1</b><span>published paper</span></div>
+        <div role="listitem"><b>2</b><span>companies co-founded</span></div>
+        <div role="listitem"><b>6</b><span>camps, shipped</span></div>
       </div>
 
       <div class="mapwrap">
-        <canvas id="map" aria-hidden="true"></canvas>
-        <ol class="map__camps" id="mapCamps" aria-label="Route overview: jump to a camp"></ol>
+        <canvas id="summitModel" aria-hidden="true"></canvas>
+        <ol class="map__camps" id="summitPins" aria-label="Route overview: jump to a camp"></ol>
       </div>
 
       <div class="register">
@@ -332,9 +265,9 @@
         <section>
           <h3>Recognition</h3>
           <ul class="xp">
-            <li>Published, IJISRT 2025</li>
             <li>Georgia Tech scholarship semifinalist</li>
             <li>AP Scholar with Distinction</li>
+            <li>FBLA Social Media Strategy · 1st, district</li>
             <li>Microsoft Azure AI Fundamentals · 5× Pearson IT Specialist</li>
             <li>3rd-degree black belt</li>
           </ul>
@@ -351,17 +284,16 @@
         </div>
       </div>
       <footer class="foot mono">
-        <span>Contours are generated live from simplex noise. Nothing here is a template.</span>
+        <span>The mountain is generated from noise and cut into 22 layers, live in your browser.</span>
         <span>© 2026 Adam Issac</span>
       </footer>
     </section>
   </main>
 
-  <!-- elevation profile: fixed mini-nav -->
   <nav class="profile" aria-label="Elevation profile: jump to a camp">
-    <svg id="profile" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="profile__track" id="profileTrack"><i class="profile__fill" id="profileFill"></i></div>
     <div class="profile__ticks" id="profileTicks"></div>
-    <p class="profile__now mono"><span id="profileName">Base camp</span><kbd>j</kbd><kbd>k</kbd></p>
+    <p class="profile__now mono"><span id="profileName">Base camp</span><b><span id="alti">0</span> m</b></p>
   </nav>
 
   <script type="module" src="/src/main.ts"></script>

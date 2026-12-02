@@ -96,6 +96,7 @@ export function startViewers(reduced: boolean) {
       } else {
         const img = new Image();
         img.loading = 'lazy'; img.decoding = 'async'; img.src = src; img.alt = alt;
+        if (pane.dataset.fit === 'contain') pane.classList.add('pane--contain');
         pane.appendChild(img);
         starts[i] = () => {}; stops[i] = () => {};
       }

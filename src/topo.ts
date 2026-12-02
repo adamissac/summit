@@ -16,12 +16,12 @@ export function terrain(x: number, y: number, t: number) {
 }
 
 /**
- * Marching squares over a scalar grid. Calls seg() once per contour segment.
+ * Marching squares over a scalar grid; appends contour segments to ctx (a context or Path2D).
  * v is (cols+1)*(rows+1) values, row-major.
  */
 export function contours(
   v: Float32Array, cols: number, rows: number, cell: number, level: number,
-  ctx: CanvasRenderingContext2D, ox = 0, oy = 0,
+  ctx: CanvasPath, ox = 0, oy = 0,
 ) {
   const w = cols + 1;
   for (let j = 0; j < rows; j++) {
@@ -50,97 +50,35 @@ export function contours(
   }
 }
 
-export function startTopo(canvas: HTMLCanvasElement, reduced: boolean) {
+/** Static paper background: faint contour lines, drawn once per resize. */
+export function startPaper(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')!;
-  let W = 0, H = 0, dpr = 1, cell = 12, cols = 0, rows = 0;
-  let field = new Float32Array(0);
-  const mouse = { x: -9999, y: -9999, sx: -9999, sy: -9999, amp: 0, target: 0 };
-  let scrollY = 0, progress = 0, t = Math.random() * 10, last = 0, raf = 0, dirty = true;
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    cell = W < 700 ? 16 : 12;
-    cols = Math.ceil(W / cell) + 1; rows = Math.ceil(H / cell) + 1;
-    field = new Float32Array((cols + 1) * (rows + 1));
-    dirty = true;
-  }
-
-  function frame(now: number) {
-    raf = requestAnimationFrame(frame);
-    // ~30fps is plenty for drifting terrain and halves the work
-    if (!dirty && now - last < 33) return;
-    const dt = Math.min(now - last, 60);
-    last = now;
-    if (!reduced) t += dt * 0.000035;
-
-    mouse.amp += (mouse.target - mouse.amp) * 0.06;
-    if (mouse.sx < -9000) { mouse.sx = mouse.x; mouse.sy = mouse.y; }
-    mouse.sx += (mouse.x - mouse.sx) * 0.12;
-    mouse.sy += (mouse.y - mouse.sy) * 0.12;
-    draw();
-    dirty = false;
-  }
-
   function draw() {
-    const s = 1 / 520;
-    const shift = scrollY * 0.22; // terrain slides slower than the page: parallax
-    const sig2 = 2 * 130 * 130;
-    const w = cols + 1;
-    for (let j = 0; j <= rows; j++) {
-      const y = j * cell;
-      for (let i = 0; i <= cols; i++) {
-        const x = i * cell;
-        let h = terrain(x * s, (y + shift) * s, t);
-        if (mouse.amp > 0.01) {
-          const dx = x - mouse.sx, dy = y - mouse.sy;
-          h += 0.85 * mouse.amp * Math.exp(-(dx * dx + dy * dy) / sig2);
-        }
-        field[j * w + i] = h;
-      }
-    }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = window.innerWidth, H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const cell = W < 700 ? 14 : 12;
+    const cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1;
+    const field = new Float32Array((cols + 1) * (rows + 1));
+    const s = 1 / 640;
+    for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) field[j * (cols + 1) + i] = terrain(i * cell * s + 3, j * cell * s + 9, 0.7);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    const step = 0.085;
-    // contour levels creep upward as you climb, so the map "passes" beneath you
-    const off = (progress * 3.4) % step;
-    const base = Math.floor(-1.3 / step);
-    // thinner, fainter air near the summit
-    const fade = 1 - progress * 0.35;
-    for (let k = 0; k < 36; k++) {
-      const n = base + k;
-      const lvl = n * step + off;
-      const index = n % 5 === 0;
+    for (let k = -14; k <= 14; k++) {
       ctx.beginPath();
-      contours(field, cols, rows, cell, lvl, ctx);
-      ctx.lineWidth = index ? 1.1 : 0.7;
-      ctx.strokeStyle = index
-        ? `rgba(168,196,206,${0.25 * fade})`
-        : `rgba(150,180,192,${0.115 * fade})`;
+      contours(field, cols, rows, cell, k * 0.075, ctx);
+      ctx.lineWidth = k % 5 === 0 ? 0.9 : 0.6;
+      ctx.strokeStyle = k % 5 === 0 ? 'rgba(236, 230, 218, .075)' : 'rgba(236, 230, 218, .035)';
       ctx.stroke();
     }
   }
-
-  resize();
-  window.addEventListener('resize', resize);
-  window.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
-    mouse.x = e.clientX; mouse.y = e.clientY; mouse.target = 1;
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => { mouse.target = 0; });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) cancelAnimationFrame(raf);
-    else { last = performance.now(); raf = requestAnimationFrame(frame); }
+  let t = 0;
+  let lastW = 0;
+  window.addEventListener('resize', () => {
+    // mobile URL-bar show/hide changes height only; don't redraw for that
+    if (window.innerWidth === lastW && Math.abs(canvas.height / (window.devicePixelRatio || 1) - window.innerHeight) < 140) return;
+    clearTimeout(t); t = window.setTimeout(() => { lastW = window.innerWidth; draw(); }, 150);
   });
-
-  if (reduced) {
-    // one still frame, redrawn only when the page actually moves
-    const still = () => { draw(); };
-    still();
-    window.addEventListener('resize', still);
-    return { setScroll(y: number, p: number) { scrollY = y; progress = p; still(); } };
-  }
-  raf = requestAnimationFrame(frame);
-  return { setScroll(y: number, p: number) { scrollY = y; progress = p; dirty = true; } };
+  lastW = window.innerWidth;
+  draw();
 }
