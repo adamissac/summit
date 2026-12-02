@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adam Issac — the route so far</title>
+  <meta name="description" content="Adam Issac: CS + Math at Georgia Tech. ML systems, security agents and education products, laid out as a climb." />
+  <meta name="theme-color" content="#0b1114" />
+  <meta property="og:title" content="Adam Issac — the route so far" />
+  <meta property="og:description" content="CS + Math at Georgia Tech. Seven camps, one summit." />
+  <meta property="og:image" content="/og.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip" href="#summit">Skip to the summit overview</a>
+
+  <canvas id="topo" aria-hidden="true"></canvas>
+
+  <!-- map collar: survey-sheet ticks around the viewport -->
+  <div class="collar" aria-hidden="true">
+    <span class="collar__tl">33°46′32″N</span>
+    <span class="collar__tr">84°23′47″W</span>
+    <span class="collar__bl">sheet 01 · Atlanta quad</span>
+    <span class="collar__br">contour interval 40 m</span>
+  </div>
+
+  <header class="top">
+    <a class="mark" href="#base" aria-label="Adam Issac, back to base camp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9.5 6l4 7 2.5-4L22 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.2 10.4 9.5 6l2 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>Adam Issac</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#camp-1">Route</a>
+      <a href="#summit">Summit</a>
+      <a href="https://github.com/adamissac" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:aissac8@gatech.edu">Email</a>
+    </nav>
+  </header>
+
+  <div class="alti" aria-hidden="true">
+    <span class="alti__label">elev</span>
+    <span class="alti__value"><span id="alti">0</span> m</span>
+  </div>
+
+  <main id="route">
+    <svg class="trail" id="trail" aria-hidden="true">
+      <path class="trail__ahead" />
+      <path class="trail__done" />
+      <g class="climber" id="climber">
+        <g class="climber__body">
+          <circle cx="0" cy="-17" r="2.6" />
+          <path class="climber__pack" d="M-4.6 -13.5h4v7.2h-4z" />
+          <path d="M-0.6 -14.2 0.8 -6.2" />
+          <path class="climber__leg-a" d="M0.8 -6.2 -1.6 0" />
+          <path class="climber__leg-b" d="M0.8 -6.2 3 0" />
+          <path class="climber__arm" d="M0 -12 4.2 -8.6" />
+          <path class="climber__pole" d="M4.2 -8.6 5.6 0.4" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- ===== BASE CAMP ===== -->
+    <section class="base" id="base">
+      <p class="base__meta mono">Base camp · 0 m · Georgia Tech, Atlanta</p>
+      <h1 class="base__name" aria-label="Adam Issac">
+        <span class="line"><span>Adam</span></span>
+        <span class="line"><span>Issac</span></span>
+      </h1>
+      <p class="base__lede">CS + Math at Georgia Tech. I build machine learning systems and ship them as products people actually use.</p>
+      <div class="base__cta">
+        <a class="btn btn--solid" href="#camp-1">Start the climb</a>
+        <a class="btn" href="#summit">Jump to the summit</a>
+      </div>
+      <p class="base__hint mono" aria-hidden="true">move your cursor · the terrain moves with you</p>
+      <svg class="base__mtn" id="heroMtn" viewBox="0 0 640 400" aria-hidden="true"></svg>
+      <div class="base__trailhead" data-trailhead aria-hidden="true"></div>
+    </section>
+
+    <!-- waypoint -->
+    <aside class="waypoint" data-waypoint>
+      <span class="waypoint__dot" aria-hidden="true"></span>
+      <p class="mono waypoint__when">Aug 2023 – May 2025</p>
+      <h2 class="waypoint__title">Stanford Biodesign · Researcher</h2>
+      <p>Modeled who gets access to computer science: 5,000+ education records, 10 communities, findings presented to 300+ at a national conference.</p>
+    </aside>
+
+    <!-- ===== CAMP 1: Heart ===== -->
+    <article class="camp" id="camp-1" data-camp="Beyond Accuracy" data-side="l">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Camp 01</span><span data-elev></span><span>2025</span></p>
+        <h2 class="camp__title">Beyond Accuracy</h2>
+        <p class="camp__lede">A heart disease model scored 89% accuracy and caught 9% of sick patients. Finding out why became my first published paper.</p>
+        <dl class="stats">
+          <div><dt>sick patients caught</dt><dd>65.2% <small>from 9.1%</small></dd></div>
+          <div><dt>"nobody is sick" baseline</dt><dd>89.3%</dd></div>
+          <div><dt>published</dt><dd>IJISRT ’25</dd></div>
+        </dl>
+        <p class="tags mono">scikit-learn · pandas · CDC BRFSS · class weighting · threshold tuning</p>
+        <p class="links"><a href="https://github.com/adamissac/heart-disease-imbalanced-ml" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="meter" data-meter>
+          <p class="meter__q">Of 66 patients who actually had heart disease, how many did the random forest catch?</p>
+          <div class="meter__row"><span class="mono">default threshold 0.50</span><div class="meter__bar"><i style="--v:.091"></i></div><b class="mono">6 / 66</b></div>
+          <div class="meter__row meter__row--hot"><span class="mono">tuned threshold 0.228</span><div class="meter__bar"><i style="--v:.652"></i></div><b class="mono">43 / 66</b></div>
+          <div class="people" aria-hidden="true" data-people></div>
+          <p class="meter__note mono">Same model, one threshold moved: 7× more sick patients caught, traded for more false alarms.</p>
+        </div>
+      </figure>
+    </article>
+
+    <!-- ===== CAMP 2: PyPath ===== -->
+    <article class="camp" id="camp-2" data-camp="PyPath" data-side="r">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Camp 02</span><span data-elev></span><span>2025 – now</span></p>
+        <h2 class="camp__title">PyPath</h2>
+        <p class="camp__lede">Two courses, one winding trail through Python. Free, in the browser, with tools for the teachers running the class.</p>
+        <dl class="stats">
+          <div><dt>students</dt><dd>500+</dd></div>
+          <div><dt>schools &amp; orgs</dt><dd>13+</dd></div>
+          <div><dt>adaptive engine ROC-AUC</dt><dd>0.77 <small>vs 0.71</small></dd></div>
+        </dl>
+        <p class="tags mono">co-founder · Pyodide autograder · Firebase · scikit-learn · Tauri desktop app</p>
+        <p class="links"><a href="https://mypypath.com" target="_blank" rel="noopener">mypypath.com ↗</a><a href="https://github.com/adamissac/mypypath" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="viewer" data-viewer>
+          <div class="viewer__bar"><span class="viewer__url mono">mypypath.com</span><div class="viewer__tabs" role="tablist" aria-label="PyPath previews"></div></div>
+          <div class="viewer__stage">
+            <div class="pane" data-kind="scroll" data-label="Site" data-src="/media/pypath-full.webp" data-alt="Full PyPath homepage: illustrated mountain trail hero, course list and teacher tools"></div>
+            <div class="pane" data-kind="video" data-label="Launch film" data-src="/media/pypath-launch.mp4" data-poster="/media/pypath-launch.jpg" data-alt="PyPath launch film"></div>
+          </div>
+        </div>
+      </figure>
+    </article>
+
+    <aside class="waypoint" data-waypoint>
+      <span class="waypoint__dot" aria-hidden="true"></span>
+      <p class="mono waypoint__when">Jun 2025 – now</p>
+      <h2 class="waypoint__title">Apex146 · Software engineering intern</h2>
+      <p>XGBoost models over 45+ engineered features to find undervalued MotoGP riders, and an ETL over 400K+ records that turned ~40 analyst hours into 20 minutes a season.</p>
+    </aside>
+
+    <!-- ===== CAMP 3: NVIDIA ===== -->
+    <article class="camp" id="camp-3" data-camp="NVDA backtest" data-side="l">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Camp 03</span><span data-elev></span><span>2026</span></p>
+        <h2 class="camp__title">Can a model beat holding NVDA?</h2>
+        <p class="camp__lede">Ridge to Transformer, 80 strategies, every leak I could find closed. Honest answer: no. Proving that properly was the project.</p>
+        <dl class="stats">
+          <div><dt>out-of-sample sessions</dt><dd>3,884</dd></div>
+          <div><dt>Sharpe: vol-targeted hold vs best ML</dt><dd>1.21 <small>vs 1.14</small></dd></div>
+          <div><dt>prob. of backtest overfit</dt><dd>0.29</dd></div>
+        </dl>
+        <p class="tags mono">PyTorch · LightGBM · purged walk-forward CV · Deflated Sharpe · SPA test · costs</p>
+        <p class="links"><a href="https://github.com/adamissac/nvidia-stock-rnn-forecasting" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="chart" data-chart>
+          <svg viewBox="0 0 640 360" role="img" aria-label="Growth of one dollar, 2009 to 2024, log scale, after costs. 85 strategy lines; buy and hold and vol-targeted buy and hold finish near the top, the best ML strategy just below."></svg>
+          <figcaption class="mono">Growth of $1, out of sample, net of costs · log scale · 2009–2024. Each faint line is one strategy.</figcaption>
+        </div>
+      </figure>
+    </article>
+
+    <!-- ===== CAMP 4: Ascent Math ===== -->
+    <article class="camp" id="camp-4" data-camp="Ascent Math" data-side="r">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Camp 04</span><span data-elev></span><span>2026 – now</span></p>
+        <h2 class="camp__title">Ascent Math</h2>
+        <p class="camp__lede">A tutoring company I co-founded with Alan Mozhoor. Pre-algebra to multivariable calc, plus Python and ML. I built the site; we teach every session.</p>
+        <dl class="stats">
+          <div><dt>students</dt><dd>100+</dd></div>
+          <div><dt>hours taught</dt><dd>450+</dd></div>
+          <div><dt>courses</dt><dd>15+</dd></div>
+        </dl>
+        <p class="tags mono">co-founder · Next.js · Tailwind · Resend · Zod</p>
+        <p class="links"><a href="https://www.joinascentmath.com" target="_blank" rel="noopener">joinascentmath.com ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="viewer" data-viewer>
+          <div class="viewer__bar"><span class="viewer__url mono">joinascentmath.com</span><div class="viewer__tabs" role="tablist" aria-label="Ascent Math previews"></div></div>
+          <div class="viewer__stage">
+            <div class="pane" data-kind="scroll" data-label="Site" data-src="/media/ascent-full.webp" data-alt="Ascent Math homepage: tutoring sessions, study paths and booking"></div>
+          </div>
+        </div>
+      </figure>
+    </article>
+
+    <aside class="waypoint" data-waypoint>
+      <span class="waypoint__dot" aria-hidden="true"></span>
+      <p class="mono waypoint__when">Fall 2026</p>
+      <h2 class="waypoint__title">Three hackathons, three months</h2>
+      <p>HackGT 13, Hacklanta ’26, HackATL. Each one pushed the next project further up.</p>
+    </aside>
+
+    <!-- ===== CAMP 5: Constellation ===== -->
+    <article class="camp" id="camp-5" data-camp="Constellation" data-side="l">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Camp 05</span><span data-elev></span><span>HackGT 13</span></p>
+        <h2 class="camp__title">Constellation</h2>
+        <p class="camp__lede">Meet your people, not just more people. Matches that explain themselves, verified in person with a QR handshake, drawn as a living graph.</p>
+        <dl class="stats">
+          <div><dt>ranker NDCG@10 (simulated)</dt><dd>0.87</dd></div>
+          <div><dt>commits in a week, team of 4</dt><dd>331</dd></div>
+          <div><dt>my part</dt><dd class="dd-sm">Expo app, LinkedIn sign-in, Supabase</dd></div>
+        </dl>
+        <p class="tags mono">Expo · React Native · Supabase · FastAPI · LambdaRank · sentence-transformers</p>
+        <p class="links"><a href="https://formal-connection-dashboard.vercel.app" target="_blank" rel="noopener">Dashboard ↗</a><a href="https://github.com/adamissac/constellation" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="viewer" data-viewer>
+          <div class="viewer__bar"><span class="viewer__url mono">constellation · iOS</span><div class="viewer__tabs" role="tablist" aria-label="Constellation previews"></div></div>
+          <div class="viewer__stage">
+            <div class="pane" data-kind="video" data-label="Trailer" data-src="/media/constellation.mp4" data-poster="/media/constellation.jpg" data-alt="Constellation trailer: ranked matches, each one explained"></div>
+            <div class="pane" data-kind="phones" data-label="App" data-src="/media/con-match_maya.webp|/media/con-graph_network.webp" data-alt="Constellation match screen explaining why two people matched|Constellation network graph screen"></div>
+          </div>
+        </div>
+      </figure>
+    </article>
+
+    <!-- ===== CAMP 6: Omen ===== -->
+    <article class="camp" id="camp-6" data-camp="Omen AI" data-side="r">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Camp 06</span><span data-elev></span><span>Hacklanta ’26</span></p>
+        <h2 class="camp__title">Omen AI</h2>
+        <p class="camp__lede">Find it, prove it, fix it, prove the fix. Red, blue and verify agents work an owned lab bank app while a Double DQN picks the defense.</p>
+        <dl class="stats">
+          <div><dt>seeded flaws proven, then closed</dt><dd>10 / 10</dd></div>
+          <div><dt>breach rate, DQN vs rules (sim)</dt><dd>5.6% <small>vs 35.6%</small></dd></div>
+          <div><dt>my part</dt><dd class="dd-sm">the whole RL stack</dd></div>
+        </dl>
+        <p class="tags mono">PyTorch · Gymnasium · FastAPI · Next.js · Claude agents</p>
+        <p class="links"><a href="https://omen-ai-security.vercel.app" target="_blank" rel="noopener">omen-ai-security.vercel.app ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="viewer" data-viewer>
+          <div class="viewer__bar"><span class="viewer__url mono">omen-ai-security.vercel.app</span><div class="viewer__tabs" role="tablist" aria-label="Omen AI previews"></div></div>
+          <div class="viewer__stage">
+            <div class="pane" data-kind="video" data-label="Trailer" data-src="/media/omen-trailer.mp4" data-poster="/media/omen-trailer.jpg" data-alt="Omen AI trailer"></div>
+            <div class="pane" data-kind="image" data-label="Proof" data-src="/media/omen-proof.webp" data-alt="Verification screen: HTTP 200 before the fix, HTTP 404 after"></div>
+            <div class="pane" data-kind="image" data-label="App" data-src="/media/omen-home.webp" data-alt="Omen AI workspace sign-in"></div>
+          </div>
+        </div>
+      </figure>
+    </article>
+
+    <!-- ===== CAMP 7: Ari ===== -->
+    <article class="camp camp--high" id="camp-7" data-camp="Ari" data-side="l">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Camp 07 · high camp</span><span data-elev></span><span>HackATL → now</span></p>
+        <h2 class="camp__title">Ari</h2>
+        <p class="camp__lede">An AI engineering and security team for your codebase. Seven agents learn what the code is meant to do, attack it in sandboxes, patch it, and make a separate agent prove every fix.</p>
+        <dl class="stats">
+          <div><dt>planted bugs caught, zero false alarms</dt><dd>9 / 9</dd></div>
+          <div><dt>full seven-agent run</dt><dd>~$0.05</dd></div>
+          <div><dt>commits, most on a team of 6</dt><dd>1,019</dd></div>
+        </dl>
+        <p class="tags mono">FastAPI · PostgreSQL · PyTorch Double DQN · Tree-sitter · Next.js · Claude</p>
+        <p class="links"><a href="https://ari-ai-lake.vercel.app" target="_blank" rel="noopener">ari-ai-lake.vercel.app ↗</a><a href="https://github.com/adamissac/ari" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="viewer" data-viewer>
+          <div class="viewer__bar"><span class="viewer__url mono">ari-ai-lake.vercel.app</span><div class="viewer__tabs" role="tablist" aria-label="Ari previews"></div></div>
+          <div class="viewer__stage">
+            <div class="pane" data-kind="video" data-label="Reviewer" data-src="/media/ari-explainer.mp4" data-poster="/media/ari-explainer.jpg" data-alt="Ari explainer: the code reviewer writes the smallest fix and reruns every test"></div>
+            <div class="pane" data-kind="video" data-label="Defender" data-src="/media/ari-defender.mp4" data-poster="/media/ari-defender.jpg" data-alt="Ari explainer: an AI defender scored on stopping attacks"></div>
+            <div class="pane" data-kind="image" data-label="Console" data-src="/media/ari-review.webp" data-alt="Ari console reviewing a payment change, findings verified"></div>
+            <div class="pane" data-kind="scroll" data-label="Site" data-src="/media/ari-full.webp" data-alt="Ari landing page over a topographic background"></div>
+          </div>
+        </div>
+      </figure>
+    </article>
+
+    <aside class="waypoint waypoint--side" data-waypoint>
+      <span class="waypoint__dot" aria-hidden="true"></span>
+      <p class="mono waypoint__when">Side trail · Nov 2026</p>
+      <h2 class="waypoint__title">ReelBot</h2>
+      <p>Send a Reel to a Telegram bot; Claude finds the tool it pitches, reviews it in quarantine, and installs it only when I approve. <a href="https://github.com/adamissac/reelbot" target="_blank" rel="noopener">Code ↗</a></p>
+    </aside>
+
+    <!-- ===== SUMMIT ===== -->
+    <section class="summit" id="summit" data-camp="Summit" data-side="c">
+      <div class="summit__flag" data-marker aria-hidden="true">
+        <svg viewBox="0 0 40 48"><path d="M8 46V4" /><path class="summit__cloth" d="M8 5h24l-6 7 6 7H8" /></svg>
+      </div>
+      <p class="mono summit__meta">Summit · <span data-elev></span> · class of 2029</p>
+      <h2 class="summit__title">The view from up here</h2>
+
+      <div class="panorama" role="list">
+        <div role="listitem"><b>4.00</b><span>GPA, CS + Math</span></div>
+        <div role="listitem"><b>600+</b><span>students reached</span></div>
+        <div role="listitem"><b>7</b><span>camps, shipped</span></div>
+        <div role="listitem"><b>1</b><span>published paper</span></div>
+      </div>
+
+      <div class="mapwrap">
+        <canvas id="map" aria-hidden="true"></canvas>
+        <ol class="map__camps" id="mapCamps" aria-label="Route overview: jump to a camp"></ol>
+      </div>
+
+      <div class="register">
+        <section>
+          <h3>Education</h3>
+          <p><b>Georgia Institute of Technology</b><br />B.S. Computer Science + B.S. Mathematics · May 2029<br /><span class="dim">Threads: Artificial Intelligence, Systems &amp; Architecture · GPA 4.00</span></p>
+          <p class="dim">Data Structures &amp; Algorithms, Computer Organization, Discrete Math, Linear Algebra, Multivariable Calculus, OOP</p>
+        </section>
+        <section>
+          <h3>Experience</h3>
+          <ul class="xp">
+            <li><b>Ascent Math</b> · Co-founder &amp; instructor <span class="dim">2026 –</span></li>
+            <li><b>Apex146</b> · Software engineering intern <span class="dim">2025 –</span></li>
+            <li><b>PyPath</b> · Co-founder &amp; software engineer <span class="dim">2025 –</span></li>
+            <li><b>Stanford Biodesign</b> · Researcher <span class="dim">2023 – 25</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tools I reach for</h3>
+          <p><span class="dim">Languages</span> Python, Java, TypeScript, SQL</p>
+          <p><span class="dim">ML</span> PyTorch, scikit-learn, XGBoost, LightGBM, TensorFlow, Gymnasium</p>
+          <p><span class="dim">Build</span> FastAPI, React, Next.js, Postgres, Supabase, Firebase, Docker</p>
+        </section>
+        <section>
+          <h3>Recognition</h3>
+          <ul class="xp">
+            <li>Published, IJISRT 2025</li>
+            <li>Georgia Tech scholarship semifinalist</li>
+            <li>AP Scholar with Distinction</li>
+            <li>Microsoft Azure AI Fundamentals · 5× Pearson IT Specialist</li>
+            <li>3rd-degree black belt</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="signoff">
+        <p class="signoff__line">Sign the summit register.</p>
+        <div class="signoff__links">
+          <a class="btn btn--solid" href="mailto:aissac8@gatech.edu">aissac8@gatech.edu</a>
+          <a class="btn" href="https://www.linkedin.com/in/adamissac" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/adamissac" target="_blank" rel="noopener">GitHub ↗</a>
+          <button class="btn" type="button" id="printCv">Print résumé</button>
+        </div>
+      </div>
+      <footer class="foot mono">
+        <span>Contours are generated live from simplex noise. Nothing here is a template.</span>
+        <span>© 2026 Adam Issac</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- elevation profile: fixed mini-nav -->
+  <nav class="profile" aria-label="Elevation profile: jump to a camp">
+    <svg id="profile" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="profile__ticks" id="profileTicks"></div>
+    <p class="profile__now mono"><span id="profileName">Base camp</span><kbd>j</kbd><kbd>k</kbd></p>
+  </nav>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
