@@ -16,7 +16,7 @@ export function terrain(x: number, y: number, t: number) {
 }
 
 /**
- * Marching squares over a scalar grid; appends contour segments to ctx (a context or Path2D).
+ * Marching squares over a scalar grid. Calls seg() once per contour segment.
  * v is (cols+1)*(rows+1) values, row-major.
  */
 export function contours(
@@ -50,35 +50,35 @@ export function contours(
   }
 }
 
-/** Static paper background: faint contour lines, drawn once per resize. */
-export function startPaper(canvas: HTMLCanvasElement) {
+/** Static background: faint contour lines, drawn once per resize. No motion. */
+export function startTopo(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')!;
+  let lastW = 0;
   function draw() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const W = window.innerWidth, H = window.innerHeight;
+    lastW = W;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    const cell = W < 700 ? 14 : 12;
+    const cell = W < 700 ? 16 : 12;
     const cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1;
     const field = new Float32Array((cols + 1) * (rows + 1));
-    const s = 1 / 640;
-    for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) field[j * (cols + 1) + i] = terrain(i * cell * s + 3, j * cell * s + 9, 0.7);
+    const s = 1 / 520;
+    for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) field[j * (cols + 1) + i] = terrain(i * cell * s, j * cell * s, 2.6);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    for (let k = -14; k <= 14; k++) {
+    for (let k = -15; k <= 18; k++) {
       ctx.beginPath();
-      contours(field, cols, rows, cell, k * 0.075, ctx);
-      ctx.lineWidth = k % 5 === 0 ? 0.9 : 0.6;
-      ctx.strokeStyle = k % 5 === 0 ? 'rgba(236, 230, 218, .075)' : 'rgba(236, 230, 218, .035)';
+      contours(field, cols, rows, cell, k * 0.085, ctx);
+      ctx.lineWidth = k % 5 === 0 ? 1 : 0.7;
+      ctx.strokeStyle = k % 5 === 0 ? 'rgba(205, 210, 212, .14)' : 'rgba(205, 210, 212, .06)';
       ctx.stroke();
     }
   }
   let t = 0;
-  let lastW = 0;
   window.addEventListener('resize', () => {
-    // mobile URL-bar show/hide changes height only; don't redraw for that
-    if (window.innerWidth === lastW && Math.abs(canvas.height / (window.devicePixelRatio || 1) - window.innerHeight) < 140) return;
-    clearTimeout(t); t = window.setTimeout(() => { lastW = window.innerWidth; draw(); }, 150);
+    // mobile URL-bar show/hide only changes height; skip that redraw
+    if (window.innerWidth === lastW) return;
+    clearTimeout(t); t = window.setTimeout(draw, 150);
   });
-  lastW = window.innerWidth;
   draw();
 }
