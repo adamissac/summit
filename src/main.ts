@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './style.css';
+import Lenis from 'lenis';
 import { startScene } from './scene';
 import { startViewers, startChart, startMeter } from './media';
 import { startMap } from './map';
@@ -10,6 +11,14 @@ import { startMap } from './map';
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 if (reduced) document.documentElement.classList.add('reduced');
+
+// weighted scroll: the page glides to a stop instead of jumping with the wheel
+if (!reduced) {
+  const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: { offset: -72 } });
+  (window as unknown as { __lenis: Lenis }).__lenis = lenis;
+  const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+}
 
 startScene(reduced);
 startViewers(reduced);

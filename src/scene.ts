@@ -49,7 +49,7 @@ const sAt = (p: number) => LIP + p * DEPTH;
 
 type Camp = { el: HTMLElement; id: string; name: string; depth: number };
 type Action = { kind: string; t0: number; dur: number; arg?: number };
-type Move = { from: number; to: number; s0: number; s1: number; t0: number; dur: number; kind: 'dropin' | 'climbout' | 'rap' | 'jumar' };
+type Move = { from: number; to: number; s0: number; s1: number; t0: number; dur: number; kind: 'dropin' | 'climbout' | 'rap' | 'jumar' | 'slide' };
 
 export function startScene(reduced: boolean) {
   const canvas = document.getElementById('scene') as HTMLCanvasElement;
@@ -85,7 +85,8 @@ export function startScene(reduced: boolean) {
   let move: Move | null = null;
   let action: Action | null = null;
   let nextActionAt = 1800;
-  let stride = 0, gait = 0, lastS = S0; // walking phase and how much he is walking (eased)
+  let stride = 0, gait = 0, lastS = S0;
+  let slideAmt = 0; // 0..1 how far he has let go of the wall during a fast drop // walking phase and how much he is walking (eased)
   let camX = 0, camY = 0, camInit = false;
   let time = 0, last = 0, raf = 0;
 
@@ -103,9 +104,9 @@ export function startScene(reduced: boolean) {
     let kind: Move['kind'];
     if (from === 0) { kind = 'dropin'; to = 1; }
     else if (to === 0) { kind = from === 1 ? 'climbout' : 'jumar'; if (from !== 1) to = 1; }
-    else kind = to > from ? 'rap' : 'jumar';
+    else kind = to > from ? (to - from >= 2 ? 'slide' : 'rap') : 'jumar';
     const dist = Math.abs(stationS[to] - s);
-    const dur = kind === 'dropin' ? 4200 : kind === 'climbout' ? 3600 : Math.min(2800 + dist * 0.6, 7500);
+    const dur = kind === 'dropin' ? 4200 : kind === 'climbout' ? 3600 : kind === 'slide' ? Math.min(1500 + dist * 0.12, 3200) : Math.min(2800 + dist * 0.6, 7500);
     move = { from, to, s0: s, s1: stationS[to], t0: time, dur, kind };
     // let whatever he was doing ease out over ~0.5 s rather than snapping
     if (action) { const left = Math.min(500, action.dur * 0.2); action.t0 = time - (action.dur - left); }
@@ -120,12 +121,20 @@ export function startScene(reduced: boolean) {
       // walk back to the lip, then lean out and step over
       s = uu < 0.42 ? lerp(S0, 0, easeIO(uu / 0.42)) : lerp(0, stationS[1], easeIO((uu - 0.42) / 0.58));
     } else {
-      // one continuous glide: slow start, steady middle, gentle stop
-      s = lerp(s0, s1, easeIO(u));
+      if (move.kind === 'slide') {
+        // big jump: let go of the wall, drop down the rope, brake hard, plant the feet
+        const e = u < 0.75 ? 0.82 * Math.pow(u / 0.75, 2) : 0.82 + 0.18 * (1 - Math.pow(1 - (u - 0.75) / 0.25, 3));
+        s = lerp(s0, s1, e);
+        slideAmt = Math.sin(Math.PI * Math.min(1, u * 1.15));
+      } else {
+        // one continuous glide: slow start, steady middle, gentle stop
+        s = lerp(s0, s1, easeIO(u));
+      }
     }
     if (u >= 1) {
       station = move.to;
       s = stationS[station];
+      slideAmt = 0;
       move = null;
       arrive();
     }
@@ -170,7 +179,7 @@ export function startScene(reduced: boolean) {
     };
     // hanging on the wall
     const hy = HIP_TOP + Math.max(0, s - LIP);
-    let pushOut = 0;
+    let pushOut = slideAmt * 26;
     if (action?.kind === 'kick') pushOut += Math.pow(Math.sin(Math.PI * clamp((time - action.t0) / action.dur)), 1.3) * 52;
     const hipR = { x: wallX(hy) - HIP_RAP - pushOut + breathe * 0.4, y: hy + breathe };
     // feet: planted on the wall; they leave it as he pushes out
@@ -180,8 +189,9 @@ export function startScene(reduced: boolean) {
     const lift1 = Math.max(0, Math.cos(stride)) * 7 * gait, lift2 = Math.max(0, -Math.cos(stride)) * 7 * gait;
     const rap = {
       hip: hipR,
-      f1: { x: wallX(fy1) - off - lift1, y: fy1 },
-      f2: { x: wallX(fy2) - off * 0.8 - lift2, y: fy2 },
+      // while sliding, legs swing off the wall and hang below him
+      f1: { x: lerp(wallX(fy1) - off - lift1, hipR.x + 14, slideAmt), y: lerp(fy1, hy + 58, slideAmt) },
+      f2: { x: lerp(wallX(fy2) - off * 0.8 - lift2, hipR.x + 2, slideAmt), y: lerp(fy2, hy + 62, slideAmt) },
     };
     const b = s <= 0 ? 0 : smooth(s / LIP);
     let hip = lerpP(stand.hip, rap.hip, b);
@@ -212,6 +222,9 @@ export function startScene(reduced: boolean) {
       // while moving, the brake hand lets rope out and the guide hand slides with it
       handN = add(handN, 0, gait * 5);
       handF = add(handF, -gait * 6, -gait * 3);
+      // sliding: both hands up on the rope
+      handN = lerpP(handN, add(sh, 6, -36), slideAmt);
+      handF = lerpP(handF, add(sh, 2, -22), slideAmt);
     }
 
     if (action) {
@@ -298,7 +311,7 @@ export function startScene(reduced: boolean) {
     stepMove();
     const ds = s - lastS; lastS = s;
     stride += (Math.abs(ds) / 30) * Math.PI;
-    const want = clamp(Math.abs(ds) / (dt * 0.12));
+    const want = slideAmt > 0.05 ? 0 : clamp(Math.abs(ds) / (dt * 0.12));
     gait += (want - gait) * Math.min(1, 0.08 * (dt / 16.7));
     if (!move && action && time - action.t0 > action.dur) action = null;
     if (!move && !action && time > nextActionAt && !reduced) pickAction();
@@ -313,7 +326,7 @@ export function startScene(reduced: boolean) {
     const tcy = Math.min(Pz.hip.y - (H * (narrow ? 0.58 : 0.5)) / k, FLOOR_Y + 90 - H / k);
     if (!camInit || reduced) { camX = tcx; camY = tcy; camInit = true; }
     camX += (tcx - camX) * Math.min(1, 0.06 * (dt / 16.7));
-    camY += (tcy - camY) * Math.min(1, 0.07 * (dt / 16.7));
+    camY += (tcy - camY) * Math.min(1, (0.07 + slideAmt * 0.3) * (dt / 16.7)); // keep up during a fast drop
     const sx = (x: number) => (x - camX) * k, sy = (y: number) => (y - camY) * k;
     const top = camY, bot = camY + H / k, xR = camX + W / k;
     const px1 = 1 / k;
@@ -840,7 +853,8 @@ export function startScene(reduced: boolean) {
     const ts = stops();
     const behavior = reduced ? 'auto' : 'smooth';
     const next = dir > 0 ? ts.find((t) => t > y + 10) : ts.filter((t) => t < y - 10).pop();
-    if (next !== undefined) window.scrollTo({ top: next, behavior });
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
+    if (next !== undefined) { if (lenis) lenis.scrollTo(next, { duration: 1.4 }); else window.scrollTo({ top: next, behavior }); }
   }
   document.getElementById('cpNext')?.addEventListener('click', () => go(1));
   document.getElementById('cpPrev')?.addEventListener('click', () => go(-1));
