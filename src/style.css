@@ -77,7 +77,7 @@ img, video { display: block; max-width: 100%; }
   background: linear-gradient(color-mix(in oklab, var(--bg-low), var(--bg-high) calc(var(--alt) * 100%)) 40%, transparent);
 }
 .mark { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 15px/1 var(--sans); letter-spacing: -0.01em; }
-.mark svg { width: 22px; height: 22px; color: var(--route); }
+.mark svg, .mark img { width: 24px; height: 24px; display: block; }
 .top nav { display: flex; gap: 26px; }
 .top nav a { font: 500 13px/1 var(--sans); color: var(--dim); text-decoration: none; transition: color .2s; }
 .top nav a:hover { color: var(--ink); }
@@ -90,14 +90,14 @@ main { position: relative; z-index: 2; width: min(1240px, 100% - var(--gutter) *
 section, article, aside { position: relative; z-index: 1; }
 
 /* ---------- the descent: content on the left, the climber on the right wall ---------- */
-.climb__col { width: min(720px, 56%); }
+.climb__col { width: min(760px, 62%); }
 .top-mark { min-height: 100vh; min-height: 100svh; padding: 120px 0 0; }
 .top-mark p { margin: 0; }
 .top-mark .mono { color: var(--route); }
 .top-mark__line { font: 700 clamp(2.4rem, 4.6vw, 4.2rem)/0.95 var(--display); text-transform: uppercase; margin-top: 12px !important; }
 
 /* ---------- base camp ---------- */
-.base { height: 230vh; }
+.base { height: 150vh; }
 .base__copy { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 110px 0 80px;
   opacity: calc(1 - var(--hero-out, 0)); transform: translateY(calc(var(--hero-out, 0) * -40px)); }
 .base__meta { color: var(--dim); margin: 0 0 18px; }
@@ -144,6 +144,9 @@ section, article, aside { position: relative; z-index: 1; }
 .js .role { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js .role.is-in { opacity: 1; transform: none; }
 .camp__logo { width: 28px; height: 28px; border-radius: 7px; display: block; }
+.camp__brief { margin: 18px 0 0; display: grid; gap: 10px; max-width: 58ch; }
+.camp__brief p { margin: 0; font-size: 15.5px; line-height: 1.55; color: #cbd7db; }
+.camp__brief b { display: block; font: 500 11px/1 var(--mono); color: var(--route); margin-bottom: 5px; letter-spacing: .02em; }
 .camp__role { margin: 12px 0 0; color: var(--ice); font: 500 14px/1.4 var(--sans); }
 /* organisation card: the visual for research and internship checkpoints */
 .org { border: 1px solid var(--line-2); border-radius: 12px; background: rgb(11 18 21 / 80%); backdrop-filter: blur(6px); padding: 34px 30px 26px; }

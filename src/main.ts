@@ -14,7 +14,7 @@ if (reduced) document.documentElement.classList.add('reduced');
 
 // weighted scroll: the page glides to a stop instead of jumping with the wheel
 if (!reduced) {
-  const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: { offset: -72 } });
+  const lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1, anchors: { offset: -72 } });
   (window as unknown as { __lenis: Lenis }).__lenis = lenis;
   const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);

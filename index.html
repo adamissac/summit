@@ -22,11 +22,11 @@
 
   <header class="top">
     <a class="mark" href="#base" aria-label="Adam Issac, back to the rim">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9.5 6l4 7 2.5-4L22 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.2 10.4 9.5 6l2 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <img src="/favicon.svg" alt="" width="24" height="24" />
       <span>Adam Issac</span>
     </a>
     <nav aria-label="Primary">
-      <a href="#xp-stanford">Route</a>
+      <a href="#camp-6">Projects</a>
       <a href="#summit">Overview</a>
       <a href="/Adam_Issac_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       <a href="https://github.com/adamissac" target="_blank" rel="noopener">GitHub</a>
@@ -52,199 +52,19 @@
       </h1>
       <p class="base__lede">CS + Math at Georgia Tech. I build machine learning systems and ship them as products people actually use.</p>
       <div class="base__cta">
-        <a class="btn btn--solid" href="#xp-stanford">Drop in</a>
+        <a class="btn btn--solid" href="#camp-6">Drop in</a>
         <a class="btn" href="#summit">Skip to the floor</a>
       </div>
       <p class="base__hint mono" aria-hidden="true"><span>↓</span> scroll to rappel in</p>
      </div>
     </section>
 
-    <article class="camp" id="xp-stanford" data-elev-m="200" data-camp="Stanford Biodesign">
-      <div class="camp__text">
-        <p class="camp__meta mono"><span>Checkpoint 01</span><span data-elev></span><span>2023 – 25 · research</span></p>
-        <h2 class="camp__title">Who gets to learn computer science?</h2>
-        <p class="camp__role">Researcher · Stanford Biodesign</p>
-        <p class="camp__lede">A machine learning pipeline over education records from underserved communities, modeling where access to CS breaks down and turning the strongest predictors into recommendations.</p>
-        <dl class="stats">
-          <div><dt>education records modeled, 10 underserved communities</dt><dd>5,000+</dd></div>
-          <div><dt>data-driven policy recommendations</dt><dd>12</dd></div>
-          <div><dt>attendees at the national conference where it was presented</dt><dd>300+</dd></div>
-        </dl>
-        <p class="tags mono">scikit-learn · regularized logistic regression · stratified CV · ROC-AUC · interpretability</p>
-      </div>
-      <figure class="camp__view">
-        <div class="org">
-          <img class="org__logo" src="/media/brand/stanford-biodesign.png" alt="Stanford Mussallem Center for Biodesign" />
-          <ul class="org__facts mono">
-            <li><b>Role</b>Researcher, remote</li>
-            <li><b>Data</b>5,000+ records · 10 communities</li>
-            <li><b>Method</b>Regularized logistic regression, stratified CV</li>
-            <li><b>Outcome</b>12 recommendations · national conference, 300+</li>
-          </ul>
-        </div>
-      </figure>
-    </article>
-
-    <!-- ===== CAMP 1: Heart ===== -->
-    <article class="camp" id="camp-1" data-elev-m="400" data-camp="Beyond Accuracy" data-side="l">
+        <article class="camp camp--high" id="camp-6" data-elev-m="200" data-camp="Ari" data-side="r">
       <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
       <div class="camp__text">
-        <p class="camp__meta mono"><span>Checkpoint 02</span><span data-elev></span><span>2025</span></p>
-        <h2 class="camp__title">Beyond Accuracy</h2>
-        <p class="camp__lede">A heart disease model scored 89% accuracy and still missed 91% of the sick patients. Finding out why, and fixing it, was the project.</p>
-        <dl class="stats">
-          <div><dt>more sick patients caught, same model</dt><dd>7×</dd></div>
-          <div><dt>recall, up from 9.1%</dt><dd>65.2%</dd></div>
-          <div><dt>random forest ROC-AUC</dt><dd>0.79</dd></div>
-        </dl>
-        <p class="tags mono">scikit-learn · pandas · CDC BRFSS · class weighting · threshold tuning</p>
-        <p class="links"><a href="https://github.com/adamissac/heart-disease-imbalanced-ml" target="_blank" rel="noopener">Code ↗</a></p>
-      </div>
-      <figure class="camp__view">
-        <div class="meter" data-meter>
-          <p class="meter__q">Of 66 patients who actually had heart disease, how many did the random forest catch?</p>
-          <div class="meter__row"><span class="mono">default threshold 0.50</span><div class="meter__bar"><i style="--v:.091"></i></div><b class="mono">6 / 66</b></div>
-          <div class="meter__row meter__row--hot"><span class="mono">tuned threshold 0.228</span><div class="meter__bar"><i style="--v:.652"></i></div><b class="mono">43 / 66</b></div>
-          <div class="people" aria-hidden="true" data-people></div>
-          <p class="meter__note mono">Same model, one threshold moved: 7× more sick patients caught, traded for more false alarms.</p>
-        </div>
-      </figure>
-    </article>
-
-    <!-- ===== CAMP 2: PyPath ===== -->
-    <article class="camp" id="camp-2" data-elev-m="610" data-camp="PyPath" data-side="r">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
-      <div class="camp__text">
-        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/pypath.webp" alt="PyPath logo" width="28" height="28" /><span>Checkpoint 03</span><span data-elev></span><span>2025 – now</span></p>
-        <h2 class="camp__title">PyPath</h2>
-        <p class="camp__lede">Two courses, one winding trail through Python. Free, in the browser, with tools for the teachers running the class.</p>
-        <dl class="stats">
-          <div><dt>students across 13+ schools & orgs</dt><dd>500+</dd></div>
-          <div><dt>adaptive engine ROC-AUC, beats 0.71 baseline</dt><dd>0.77</dd></div>
-          <div><dt>grading per class, was ~85 hours</dt><dd>minutes</dd></div>
-        </dl>
-        <p class="tags mono">co-founder · Pyodide autograder · Firebase · scikit-learn · Tauri desktop app</p>
-        <p class="links"><a href="https://mypypath.com" target="_blank" rel="noopener">mypypath.com ↗</a><a href="https://github.com/adamissac/mypypath" target="_blank" rel="noopener">Code ↗</a></p>
-      </div>
-      <figure class="camp__view">
-        <div class="viewer" data-viewer>
-          <div class="viewer__bar"><span class="viewer__url mono">mypypath.com</span><div class="viewer__tabs" role="tablist" aria-label="PyPath previews"></div></div>
-          <div class="viewer__stage">
-            <div class="pane" data-kind="scroll" data-label="Site" data-src="/media/pypath-full.webp" data-alt="Full PyPath homepage: illustrated mountain trail hero, course list and teacher tools"></div>
-            <div class="pane" data-kind="video" data-label="Launch film" data-src="/media/pypath-launch.mp4" data-poster="/media/pypath-launch.jpg" data-alt="PyPath launch film"></div>
-          </div>
-        </div>
-      </figure>
-    </article>
-
-    <article class="camp" id="xp-apex" data-elev-m="810" data-camp="Apex146">
-      <div class="camp__text">
-        <p class="camp__meta mono"><span>Checkpoint 04</span><span data-elev></span><span>2025 – now · internship</span></p>
-        <h2 class="camp__title">Scouting MotoGP riders with data</h2>
-        <p class="camp__role">Software engineering intern · Apex146</p>
-        <p class="camp__lede">XGBoost models that score riders on 45+ engineered features to find undervalued talent, and an ETL that turns a season of race PDFs into reports for prediction-market modeling.</p>
-        <dl class="stats">
-          <div><dt>potential investment opportunities surfaced</dt><dd>$2M+</dd></div>
-          <div><dt>records across 60+ race weekends</dt><dd>400K+</dd></div>
-          <div><dt>analyst work per season, was ~40 h</dt><dd>20 min</dd></div>
-        </dl>
-        <p class="tags mono">Python · XGBoost · pandas · openpyxl · PDF parsing · schema validation</p>
-        <p class="links"><a href="https://www.apex146.com" target="_blank" rel="noopener">apex146.com ↗</a></p>
-      </div>
-      <figure class="camp__view">
-        <div class="org">
-          <img class="org__logo" src="/media/brand/apex146.webp" alt="Apex146, Action Sports Analytics" />
-          <ul class="org__facts mono">
-            <li><b>Role</b>Software engineering intern, remote</li>
-            <li><b>Model</b>XGBoost · 45+ features · 20+ performance indices</li>
-            <li><b>Pipeline</b>400K+ records · 60+ race weekends</li>
-            <li><b>Impact</b>~40 analyst hours → 20 minutes a season</li>
-          </ul>
-        </div>
-      </figure>
-    </article>
-
-    <!-- ===== CAMP 3: NVIDIA ===== -->
-    <article class="camp" id="camp-3" data-elev-m="1,010" data-camp="NVDA backtest" data-side="l">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
-      <div class="camp__text">
-        <p class="camp__meta mono"><span>Checkpoint 05</span><span data-elev></span><span>2026</span></p>
-        <h2 class="camp__title">Can a model beat holding NVDA?</h2>
-        <p class="camp__lede">Ridge to Transformer, 80 strategies, every leak I could find closed. Honest answer: no. Proving that properly was the project.</p>
-        <dl class="stats">
-          <div><dt>trading strategies benchmarked (LSTM, GRU, Transformer)</dt><dd>80</dd></div>
-          <div><dt>out-of-sample sessions, walk-forward + purged CV</dt><dd>3,884</dd></div>
-          <div><dt>probability of backtest overfit</dt><dd>0.29</dd></div>
-        </dl>
-        <p class="tags mono">PyTorch · LightGBM · purged walk-forward CV · Deflated Sharpe · SPA test · costs</p>
-        <p class="links"><a href="https://github.com/adamissac/nvidia-stock-rnn-forecasting" target="_blank" rel="noopener">Code ↗</a></p>
-      </div>
-      <figure class="camp__view">
-        <div class="chart" data-chart>
-          <svg viewBox="0 0 640 360" role="img" aria-label="Growth of one dollar, 2009 to 2024, log scale, after costs. 85 strategy lines; buy and hold and vol-targeted buy and hold finish near the top, the best ML strategy just below."></svg>
-          <figcaption class="mono">Growth of $1, out of sample, net of costs · log scale · 2009–2024. Each faint line is one strategy.</figcaption>
-        </div>
-      </figure>
-    </article>
-
-    <!-- ===== CAMP 4: Ascent Math ===== -->
-    <article class="camp" id="camp-4" data-elev-m="1,220" data-camp="Ascent Math" data-side="r">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
-      <div class="camp__text">
-        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/ascent.webp" alt="Ascent Math logo" width="28" height="28" /><span>Checkpoint 06</span><span data-elev></span><span>2026 – now</span></p>
-        <h2 class="camp__title">Ascent Math</h2>
-        <p class="camp__lede">A tutoring company I co-founded with Alan Mozhoor. Pre-algebra to multivariable calc, plus Python and ML. I built the site; we teach every session.</p>
-        <dl class="stats">
-          <div><dt>students taught math, Python, Java &amp; ML</dt><dd>100+</dd></div>
-          <div><dt>instructional hours</dt><dd>450+</dd></div>
-          <div><dt>sessions delivered</dt><dd>180+</dd></div>
-        </dl>
-        <p class="tags mono">co-founder · Next.js · Tailwind · Resend · Zod</p>
-        <p class="links"><a href="https://www.joinascentmath.com" target="_blank" rel="noopener">joinascentmath.com ↗</a></p>
-      </div>
-      <figure class="camp__view">
-        <div class="viewer" data-viewer>
-          <div class="viewer__bar"><span class="viewer__url mono">joinascentmath.com</span><div class="viewer__tabs" role="tablist" aria-label="Ascent Math previews"></div></div>
-          <div class="viewer__stage">
-            <div class="pane" data-kind="scroll" data-label="Site" data-src="/media/ascent-full.webp" data-alt="Ascent Math homepage: tutoring sessions, study paths and booking"></div>
-          </div>
-        </div>
-      </figure>
-    </article>
-
-    <!-- ===== CAMP 5: Constellation ===== -->
-    <article class="camp" id="camp-5" data-elev-m="1,420" data-camp="Constellation" data-side="l">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
-      <div class="camp__text">
-        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/constellation.webp" alt="Constellation logo" width="28" height="28" /><span>Checkpoint 07</span><span data-elev></span><span>HackGT 13</span></p>
-        <h2 class="camp__title">Constellation</h2>
-        <p class="camp__lede">Meet your people, not just more people. Matches that explain themselves, verified in person with a QR handshake, drawn as a living graph.</p>
-        <dl class="stats">
-          <div><dt>LambdaRank match ranking, NDCG@10 (simulated)</dt><dd>0.87</dd></div>
-          <div><dt>in-person encounter classifier AUC (simulated)</dt><dd>0.94</dd></div>
-          <div><dt>ranking models compared: heuristic, LogReg, LambdaRank</dt><dd>3</dd></div>
-        </dl>
-        <p class="tags mono">Expo · React Native · Supabase · FastAPI · LambdaRank · sentence-transformers</p>
-        <p class="links"><a href="https://formal-connection-dashboard.vercel.app" target="_blank" rel="noopener">Dashboard ↗</a><a href="https://github.com/adamissac/constellation" target="_blank" rel="noopener">Code ↗</a></p>
-      </div>
-      <figure class="camp__view">
-        <div class="viewer" data-viewer>
-          <div class="viewer__bar"><span class="viewer__url mono">constellation · iOS</span><div class="viewer__tabs" role="tablist" aria-label="Constellation previews"></div></div>
-          <div class="viewer__stage">
-            <div class="pane" data-kind="video" data-label="Trailer" data-src="/media/constellation.mp4" data-poster="/media/constellation.jpg" data-alt="Constellation trailer: ranked matches, each one explained"></div>
-            <div class="pane" data-kind="phones" data-label="App" data-src="/media/con-match_maya.webp|/media/con-graph_network.webp" data-alt="Constellation match screen explaining why two people matched|Constellation network graph screen"></div>
-          </div>
-        </div>
-      </figure>
-    </article>
-
-    <!-- ===== CAMP 6: Ari ===== -->
-    <article class="camp camp--high" id="camp-6" data-elev-m="1,620" data-camp="Ari" data-side="r">
-      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
-      <div class="camp__text">
-        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/ari.webp" alt="Ari logo" width="28" height="28" /><span>Checkpoint 08</span><span data-elev></span><span>HackATL → now</span></p>
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/ari.webp" alt="Ari logo" width="28" height="28" /><span>Checkpoint 01</span><span data-elev></span><span>HackATL → now</span></p>
         <h2 class="camp__title">Ari</h2>
-        <p class="camp__lede">Code review with proof. Seven agents learn what your code is meant to do, test changes in approved sandboxes, propose the smallest fix, and a separate agent re-tests it before anything counts.</p>
+        <div class="camp__brief"><p><b>What it is</b>An AI code-review and security platform. It checks every change to a GitHub repo, proves real bugs in a sandbox, and ships a fix that a separate agent verifies.</p><p><b>What I did</b>Co-architected the seven-agent system, trained the PyTorch Double DQN that picks defenses, and built the GitHub-triggered assessment pipeline (FastAPI, PostgreSQL).</p></div>
         <dl class="stats">
           <div><dt>AI agents orchestrated: find, prove, patch, verify</dt><dd>7</dd></div>
           <div><dt>IDOR vulns validated &amp; auto-repaired, 45-case live eval</dt><dd>8 / 8</dd></div>
@@ -267,12 +87,186 @@
       </figure>
     </article>
 
+    <article class="camp" id="camp-2" data-elev-m="400" data-camp="PyPath" data-side="r">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/pypath.webp" alt="PyPath logo" width="28" height="28" /><span>Checkpoint 02</span><span data-elev></span><span>2025 – now</span></p>
+        <h2 class="camp__title">PyPath</h2>
+        <div class="camp__brief"><p><b>What it is</b>A free platform that teaches Python in the browser: 200+ lessons, auto-graded exercises, and classroom tools for teachers.</p><p><b>What I did</b>Co-founded it and built the core: the Pyodide autograder, the scikit-learn adaptive practice engine, and the React + Firebase app.</p></div>
+        <dl class="stats">
+          <div><dt>students across 13+ schools & orgs</dt><dd>500+</dd></div>
+          <div><dt>adaptive engine ROC-AUC, beats 0.71 baseline</dt><dd>0.77</dd></div>
+          <div><dt>grading per class, was ~85 hours</dt><dd>minutes</dd></div>
+        </dl>
+        <p class="tags mono">co-founder · Pyodide autograder · Firebase · scikit-learn · Tauri desktop app</p>
+        <p class="links"><a href="https://mypypath.com" target="_blank" rel="noopener">mypypath.com ↗</a><a href="https://github.com/adamissac/mypypath" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="viewer" data-viewer>
+          <div class="viewer__bar"><span class="viewer__url mono">mypypath.com</span><div class="viewer__tabs" role="tablist" aria-label="PyPath previews"></div></div>
+          <div class="viewer__stage">
+            <div class="pane" data-kind="scroll" data-label="Site" data-src="/media/pypath-full.webp" data-alt="Full PyPath homepage: illustrated mountain trail hero, course list and teacher tools"></div>
+            <div class="pane" data-kind="video" data-label="Launch film" data-src="/media/pypath-launch.mp4" data-poster="/media/pypath-launch.jpg" data-alt="PyPath launch film"></div>
+          </div>
+        </div>
+      </figure>
+    </article>
+
+    <article class="camp" id="camp-3" data-elev-m="610" data-camp="NVDA backtest" data-side="l">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Checkpoint 03</span><span data-elev></span><span>2026</span></p>
+        <h2 class="camp__title">Can a model beat holding NVDA?</h2>
+        <div class="camp__brief"><p><b>What it is</b>A quant research project testing whether ML models can beat simply holding NVIDIA stock, using the controls a trading desk would.</p><p><b>What I did</b>Built the whole pipeline solo: LSTM, GRU and Transformer models, leak-free walk-forward validation, cost-aware backtests, and overfitting tests.</p></div>
+        <dl class="stats">
+          <div><dt>trading strategies benchmarked (LSTM, GRU, Transformer)</dt><dd>80</dd></div>
+          <div><dt>out-of-sample sessions, walk-forward + purged CV</dt><dd>3,884</dd></div>
+          <div><dt>probability of backtest overfit</dt><dd>0.29</dd></div>
+        </dl>
+        <p class="tags mono">PyTorch · LightGBM · purged walk-forward CV · Deflated Sharpe · SPA test · costs</p>
+        <p class="links"><a href="https://github.com/adamissac/nvidia-stock-rnn-forecasting" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="chart" data-chart>
+          <svg viewBox="0 0 640 360" role="img" aria-label="Growth of one dollar, 2009 to 2024, log scale, after costs. 85 strategy lines; buy and hold and vol-targeted buy and hold finish near the top, the best ML strategy just below."></svg>
+          <figcaption class="mono">Growth of $1, out of sample, net of costs · log scale · 2009–2024. Each faint line is one strategy.</figcaption>
+        </div>
+      </figure>
+    </article>
+
+    <article class="camp" id="xp-apex" data-elev-m="810" data-camp="Apex146">
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Checkpoint 04</span><span data-elev></span><span>2025 – now · internship</span></p>
+        <h2 class="camp__title">Scouting MotoGP riders with data</h2>
+        <p class="camp__role">Software engineering intern · Apex146</p>
+        <div class="camp__brief"><p><b>What it is</b>A sports-analytics startup that values motorsport riders as investments and models prediction markets.</p><p><b>What I did</b>Built XGBoost models that forecast rider performance and the Python ETL that turns raw race data into analyst-ready reports.</p></div>
+        <dl class="stats">
+          <div><dt>potential investment opportunities surfaced</dt><dd>$2M+</dd></div>
+          <div><dt>records across 60+ race weekends</dt><dd>400K+</dd></div>
+          <div><dt>analyst work per season, was ~40 h</dt><dd>20 min</dd></div>
+        </dl>
+        <p class="tags mono">Python · XGBoost · pandas · openpyxl · PDF parsing · schema validation</p>
+        <p class="links"><a href="https://www.apex146.com" target="_blank" rel="noopener">apex146.com ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="org">
+          <img class="org__logo" src="/media/brand/apex146.webp" alt="Apex146, Action Sports Analytics" />
+          <ul class="org__facts mono">
+            <li><b>Role</b>Software engineering intern, remote</li>
+            <li><b>Model</b>XGBoost · 45+ features · 20+ performance indices</li>
+            <li><b>Pipeline</b>400K+ records · 60+ race weekends</li>
+            <li><b>Impact</b>~40 analyst hours → 20 minutes a season</li>
+          </ul>
+        </div>
+      </figure>
+    </article>
+
+    <article class="camp" id="xp-stanford" data-elev-m="1,010" data-camp="Stanford Biodesign">
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Checkpoint 05</span><span data-elev></span><span>2023 – 25 · research</span></p>
+        <h2 class="camp__title">Who gets to learn computer science?</h2>
+        <p class="camp__role">Researcher · Stanford Biodesign</p>
+        <div class="camp__brief"><p><b>What it is</b>A research project on why students in underserved communities lack access to computer science.</p><p><b>What I did</b>Built the machine learning pipeline, ran the statistical evaluation, and turned the findings into 12 recommendations presented at a national conference.</p></div>
+        <dl class="stats">
+          <div><dt>education records modeled, 10 underserved communities</dt><dd>5,000+</dd></div>
+          <div><dt>data-driven policy recommendations</dt><dd>12</dd></div>
+          <div><dt>attendees at the national conference where it was presented</dt><dd>300+</dd></div>
+        </dl>
+        <p class="tags mono">scikit-learn · regularized logistic regression · stratified CV · ROC-AUC · interpretability</p>
+      </div>
+      <figure class="camp__view">
+        <div class="org">
+          <img class="org__logo" src="/media/brand/stanford-biodesign.png" alt="Stanford Mussallem Center for Biodesign" />
+          <ul class="org__facts mono">
+            <li><b>Role</b>Researcher, remote</li>
+            <li><b>Data</b>5,000+ records · 10 communities</li>
+            <li><b>Method</b>Regularized logistic regression, stratified CV</li>
+            <li><b>Outcome</b>12 recommendations · national conference, 300+</li>
+          </ul>
+        </div>
+      </figure>
+    </article>
+
+    <article class="camp" id="camp-5" data-elev-m="1,220" data-camp="Constellation" data-side="l">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/constellation.webp" alt="Constellation logo" width="28" height="28" /><span>Checkpoint 06</span><span data-elev></span><span>HackGT 13</span></p>
+        <h2 class="camp__title">Constellation</h2>
+        <div class="camp__brief"><p><b>What it is</b>An event networking app that matches attendees by what they have built, explains every match, and verifies meetings in person.</p><p><b>What I did</b>Built the iOS app (Expo / React Native), LinkedIn sign-in and the Supabase backend at HackGT 13, with a team of four.</p></div>
+        <dl class="stats">
+          <div><dt>LambdaRank match ranking, NDCG@10 (simulated)</dt><dd>0.87</dd></div>
+          <div><dt>in-person encounter classifier AUC (simulated)</dt><dd>0.94</dd></div>
+          <div><dt>ranking models compared: heuristic, LogReg, LambdaRank</dt><dd>3</dd></div>
+        </dl>
+        <p class="tags mono">Expo · React Native · Supabase · FastAPI · LambdaRank · sentence-transformers</p>
+        <p class="links"><a href="https://formal-connection-dashboard.vercel.app" target="_blank" rel="noopener">Dashboard ↗</a><a href="https://github.com/adamissac/constellation" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="viewer" data-viewer>
+          <div class="viewer__bar"><span class="viewer__url mono">constellation · iOS</span><div class="viewer__tabs" role="tablist" aria-label="Constellation previews"></div></div>
+          <div class="viewer__stage">
+            <div class="pane" data-kind="video" data-label="Trailer" data-src="/media/constellation.mp4" data-poster="/media/constellation.jpg" data-alt="Constellation trailer: ranked matches, each one explained"></div>
+            <div class="pane" data-kind="phones" data-label="App" data-src="/media/con-match_maya.webp|/media/con-graph_network.webp" data-alt="Constellation match screen explaining why two people matched|Constellation network graph screen"></div>
+          </div>
+        </div>
+      </figure>
+    </article>
+
+    <article class="camp" id="camp-1" data-elev-m="1,420" data-camp="Beyond Accuracy" data-side="l">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><span>Checkpoint 07</span><span data-elev></span><span>2025</span></p>
+        <h2 class="camp__title">Beyond Accuracy</h2>
+        <div class="camp__brief"><p><b>What it is</b>A study of why a heart-disease model that scores 89% accuracy is clinically useless, and how to fix it.</p><p><b>What I did</b>Trained and compared four classifiers on CDC health data, then fixed the class-imbalance failure with weighting and threshold tuning.</p></div>
+        <dl class="stats">
+          <div><dt>more sick patients caught, same model</dt><dd>7×</dd></div>
+          <div><dt>recall, up from 9.1%</dt><dd>65.2%</dd></div>
+          <div><dt>random forest ROC-AUC</dt><dd>0.79</dd></div>
+        </dl>
+        <p class="tags mono">scikit-learn · pandas · CDC BRFSS · class weighting · threshold tuning</p>
+        <p class="links"><a href="https://github.com/adamissac/heart-disease-imbalanced-ml" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="meter" data-meter>
+          <p class="meter__q">Of 66 patients who actually had heart disease, how many did the random forest catch?</p>
+          <div class="meter__row"><span class="mono">default threshold 0.50</span><div class="meter__bar"><i style="--v:.091"></i></div><b class="mono">6 / 66</b></div>
+          <div class="meter__row meter__row--hot"><span class="mono">tuned threshold 0.228</span><div class="meter__bar"><i style="--v:.652"></i></div><b class="mono">43 / 66</b></div>
+          <div class="people" aria-hidden="true" data-people></div>
+          <p class="meter__note mono">Same model, one threshold moved: 7× more sick patients caught, traded for more false alarms.</p>
+        </div>
+      </figure>
+    </article>
+
+    <article class="camp" id="camp-4" data-elev-m="1,620" data-camp="Ascent Math" data-side="r">
+      <div class="camp__flag" data-marker aria-hidden="true"><span></span></div>
+      <div class="camp__text">
+        <p class="camp__meta mono"><img class="camp__logo" src="/media/brand/ascent.webp" alt="Ascent Math logo" width="28" height="28" /><span>Checkpoint 08</span><span data-elev></span><span>2026 – now</span></p>
+        <h2 class="camp__title">Ascent Math</h2>
+        <div class="camp__brief"><p><b>What it is</b>A tutoring company teaching math, Python, Java and machine learning, from middle school to college.</p><p><b>What I did</b>Co-founded it, teach sessions, and built the website and booking system (Next.js, Zod-validated API).</p></div>
+        <dl class="stats">
+          <div><dt>students taught math, Python, Java &amp; ML</dt><dd>100+</dd></div>
+          <div><dt>instructional hours</dt><dd>450+</dd></div>
+          <div><dt>sessions delivered</dt><dd>180+</dd></div>
+        </dl>
+        <p class="tags mono">co-founder · Next.js · Tailwind · Resend · Zod</p>
+        <p class="links"><a href="https://www.joinascentmath.com" target="_blank" rel="noopener">joinascentmath.com ↗</a></p>
+      </div>
+      <figure class="camp__view">
+        <div class="viewer" data-viewer>
+          <div class="viewer__bar"><span class="viewer__url mono">joinascentmath.com</span><div class="viewer__tabs" role="tablist" aria-label="Ascent Math previews"></div></div>
+          <div class="viewer__stage">
+            <div class="pane" data-kind="scroll" data-label="Site" data-src="/media/ascent-full.webp" data-alt="Ascent Math homepage: tutoring sessions, study paths and booking"></div>
+          </div>
+        </div>
+      </figure>
+    </article>
+
     <article class="camp" id="xp-reelbot" data-elev-m="1,830" data-camp="ReelBot">
       <div class="camp__text">
         <p class="camp__meta mono"><span>Checkpoint 09</span><span data-elev></span><span>Nov 2026 · side project</span></p>
         <h2 class="camp__title">ReelBot</h2>
         <p class="camp__role">Telegram bot · Claude Code</p>
-        <p class="camp__lede">Send a Reel or TikTok to a Telegram bot. Claude works out which tool it pitches, reviews it in quarantine, and installs it on my Mac only after I approve.</p>
+        <div class="camp__brief"><p><b>What it is</b>A Telegram bot that turns a social-media video about a developer tool into that tool, reviewed and installed.</p><p><b>What I did</b>Built it end to end in Python on Claude Code, with sandboxed review and installs that only happen after approval.</p></div>
         <dl class="stats">
           <div><dt>agent</dt><dd class="dd-sm">Claude Code identifies the tool from video</dd></div>
           <div><dt>untrusted content</dt><dd class="dd-sm">read-only, sandboxed builds</dd></div>

@@ -95,7 +95,7 @@ export function startScene(reduced: boolean) {
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     narrow = W < 900;
-    k = Math.max(0.1, narrow ? Math.min(H / 900, W / 470) : Math.min(H / 580, W / 960));
+    k = Math.max(0.1, narrow ? Math.min(H / 980, W / 520) : Math.min(H / 720, W / 1180));
   }
 
   /* ---------------- movement ---------------- */
@@ -322,7 +322,7 @@ export function startScene(reduced: boolean) {
     if (!W || !H) return;
     const Pz = computePose();
     // camera eases after him (it lags a touch, like a follow cam)
-    const tcx = -(W * lerp(narrow ? 0.3 : 0.6, narrow ? 0.86 : 0.78, smooth(Pz.b * 1.25))) / k;
+    const tcx = -(W * lerp(narrow ? 0.3 : 0.68, narrow ? 0.88 : 0.85, smooth(Pz.b * 1.25))) / k;
     const tcy = Math.min(Pz.hip.y - (H * (narrow ? 0.58 : 0.5)) / k, FLOOR_Y + 90 - H / k);
     if (!camInit || reduced) { camX = tcx; camY = tcy; camInit = true; }
     camX += (tcx - camX) * Math.min(1, 0.06 * (dt / 16.7));
